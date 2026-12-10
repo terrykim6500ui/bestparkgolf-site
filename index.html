@@ -3,110 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>최강파크골프 · BEST PARK GOLF</title>
-<meta name="description" content="파크골프 지도자 자격시험 수험서 「최강 파크골프」와 구술시험 연습 앱을 만드는 최강파크골프입니다.">
+<title>최강파크골프 구술시험 연습 · BEST PARK GOLF</title>
+<meta name="description" content="눈으로만 외운 답안, 말로 나오십니까? 파크골프 스포츠지도사 구술 277문항을 소리로 말하고 핵심어로 바로 채점받는 최강파크골프 구술시험 연습 앱. 무료 체험 20문항.">
 <link rel="icon" href="logo.webp">
 <style>
 :root{--turf:#1d6b3c;--turf2:#14532d;--flag:#ffcc1f;--ink:#16201a;--mute:#5b6b61;--line:#dfe7e1;--bg:#f6f8f6}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.7 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font:17px/1.75 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--turf)}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header.hero{background:var(--turf);color:#fff;padding:56px 0 64px;text-align:center}
-.hero img{width:220px;max-width:60%;height:auto}
-.hero h1{font-size:34px;line-height:1.3;margin:18px 0 8px}
-.hero p{margin:0;opacity:.9;font-size:18px}
-.hero .en{letter-spacing:.12em;font-size:14px;opacity:.75;margin-top:6px}
-section{padding:48px 0}
-h2{font-size:26px;margin:0 0 18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h3{margin:0 0 8px;font-size:19px}
-.card p{margin:0;color:var(--mute);font-size:16px}
-.app{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.app ul{padding-left:20px;margin:12px 0}
-.badge{display:inline-block;background:var(--flag);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 16px;font-size:15px}
-.btn{display:inline-block;background:var(--turf);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 22px;margin-top:8px}
-.lead{color:var(--mute);margin:-6px 0 20px}
-a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s}
+section{padding:56px 0}
+h2{font-size:28px;line-height:1.4;margin:0 0 20px}
+.eyebrow{display:inline-block;background:var(--flag);color:var(--ink);font-weight:700;border-radius:999px;padding:5px 16px;font-size:15px;margin-bottom:14px}
+.btn{display:inline-block;background:var(--turf);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 24px}
+.btn.y{background:var(--flag);color:var(--ink)}
+
+/* 1. 히어로 */
+.hero{background:radial-gradient(ellipse at 50% 30%,#2a8550 0%,#1d6b3c 45%,#123f24 100%);color:#fff;text-align:center;padding:36px 0 54px;overflow:hidden}
+.hero .logo{width:200px;max-width:52%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.hero .ask{font-size:20px;font-weight:700;margin:14px 0 4px;opacity:.95}
+.hero h1{font-size:44px;line-height:1.25;margin:6px 0 16px;font-weight:900;text-shadow:0 3px 8px rgba(0,0,0,.35)}
+.gold{background:linear-gradient(180deg,#fff2b0 0%,#f2c94c 45%,#c9952a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#c9952a,#ffe48a 30%,#ffe48a 70%,#c9952a);color:#1b1b1b;font-weight:800;font-size:20px;padding:10px 34px;transform:skewX(-12deg);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.hero .appname{font-size:22px;font-weight:800;margin:16px 0 0}
+.stage{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:30px auto 10px;max-width:1000px}
+.phones{position:relative;width:360px;height:330px}
+.phone{position:absolute;width:190px;border-radius:26px;background:#111;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.phone img{display:block;width:100%;border-radius:18px}
+.phone.p1{left:0;top:30px;transform:rotate(-7deg)}
+.phone.p2{right:0;top:0;transform:rotate(6deg)}
+.pills{display:flex;flex-direction:column;gap:12px}
+.pill{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(10,40,22,.55);border:1.5px solid #d8b45a;border-radius:16px;padding:12px 14px}
+.pill span{font-size:24px;flex:none}
+.pill b{display:block;font-size:16px;line-height:1.35}.pill small{display:block;font-size:13px;opacity:.8}
+.medal{align-self:center;background:linear-gradient(160deg,#ffe9a0,#d4a43a);color:#2a2109;border-radius:18px 18px 40px 40px;padding:14px 18px;font-size:26px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.medal b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
+.btn.cta{background:linear-gradient(180deg,#ffe48a,#f2c94c 55%,#d9a93a);color:#1b1b1b;font-size:21px;padding:17px 34px;border-radius:999px;margin-top:26px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.hero .fine{font-size:14px;opacity:.85;margin:16px 0 0}
+.btn.cta.mob{display:none}
+@media (max-width:860px){.stage{grid-template-columns:1fr;justify-items:center}.pills{width:100%;max-width:420px}.phones{order:1}.btn.cta.mob{display:inline-block;order:2;margin:4px 0 10px}.pills.left{order:3}.pills.right{order:4}.medal{display:none}}
+@media (max-width:600px){.hero h1{font-size:30px}.hero .ask{font-size:16px}.ribbon{font-size:15px;padding:8px 18px}.hero .appname{font-size:18px}.phones{width:300px;height:280px}.phone{width:158px}.btn.cta{font-size:17px;padding:15px 22px}}
+
+/* 2. 문제 제기 */
+.pain{background:#fff}
+.pain h2{text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.pcard{background:var(--bg);border-radius:18px;padding:22px}
+.pcard .ic{font-size:30px}
+.pcard h3{margin:6px 0 8px;font-size:19px}
+.pcard p{margin:0;color:var(--mute);font-size:16px}
+
+/* 3. 핵심 기능 */
+.feat-list{display:grid;gap:14px}
+.feat{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.feat .ic{font-size:30px;flex:none;width:44px;text-align:center}
+.feat h3{margin:0 0 4px;font-size:19px}
+.feat p{margin:0;color:var(--mute);font-size:16px}
+.feat small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+
+/* 4. 구매·체험 안내 */
+.steps{background:#fff}
+.step-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:4px}
+.step{border-radius:20px;padding:24px;border:2px solid var(--line)}
+.step.free{border-color:var(--flag);background:#fffbea}
+.step .no{font-weight:800;color:var(--turf);font-size:15px}
+.step h3{margin:6px 0 8px;font-size:21px}
+.step p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.step .soon{display:inline-block;background:#eef3ef;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+
+/* 5. 브랜드 */
+.brand .lead{color:var(--mute);margin:-6px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s}
 a.card:hover{transform:translateY(-3px);border-color:var(--turf)}
-.card .go{display:inline-block;margin-top:12px;color:var(--turf);font-weight:700;font-size:15px}
-.card.yt h3{color:#c4302b}
-.hero-trial{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;max-width:640px;margin:28px auto 0;padding:22px 20px}
-.hero-trial h2{color:#fff;font-size:22px;margin:12px 0 6px}.hero-trial p{font-size:16px;opacity:.95}
-.hero-btn{background:var(--flag);color:var(--ink);margin-top:16px;font-size:17px}
-.trial{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.btn.ghost{background:#eef3ef;color:var(--ink)}
+.card h3{margin:0 0 6px;font-size:18px}.card.yt h3{color:#c4302b}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .go{display:inline-block;margin-top:10px;color:var(--turf);font-weight:700;font-size:14px}
+
+.contact{background:#fff;border-top:1px solid var(--line)}
 footer{background:var(--turf2);color:#dfeee4;padding:32px 0;font-size:14px}
 footer a{color:#fff}
 footer dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12px 0 0}
 footer dt{opacity:.75}footer dd{margin:0}
-@media (max-width:600px){.hero h1{font-size:27px}section{padding:36px 0}}
+@media (max-width:600px){.hero h1{font-size:26px}.hero .sub{font-size:16px}h2{font-size:23px}section{padding:42px 0}.hero .btn{font-size:17px;padding:15px 20px}}
 </style>
 </head>
 <body>
+
+<!-- 1. 히어로 -->
 <header class="hero">
   <div class="wrap">
-    <img src="logo.webp" alt="최강파크골프 로고">
-    <h1>흔들리지 않는 합격을 향해,<br>오늘도 한 걸음!</h1>
-    <p>파크골프 지도자 수험서와 구술시험 연습 앱을 만듭니다.</p>
-    <div class="en">BEST PARK GOLF</div>
-    <div class="hero-trial">
-      <span class="badge">무료 체험</span>
-      <h2>구술시험, 지금 바로 말로 연습해 보세요</h2>
-      <p>수험서 「최강 파크골프」의 PART 03 경기규칙과 벌타 <b>20문항</b>을 무료로 풀어 볼 수 있어요.<br>질문을 보고 말하거나 써서 답하면 핵심어로 바로 채점해 드려요.</p>
-      <a class="btn hero-btn" href="practice/">🎤 무료 체험 20문항 시작하기</a>
+    <img class="logo" src="logo.webp" alt="최강파크골프 로고">
+    <p class="ask">눈으로만 외운 답안, 면접관 앞에서 말이 나옵니까?</p>
+    <h1><span class="gold">파크골프</span> 스포츠지도사<br><span class="gold">구술시험</span> 기출 완벽 반영</h1>
+    <div class="ribbon">2026년 기출문제까지 빠짐없이 모았습니다</div>
+    <p class="appname">최강파크골프 구술시험 연습 앱</p>
+
+    <div class="stage">
+      <div class="pills left">
+        <div class="medal">🏅<b>2026년 기출<br>완벽 반영</b></div>
+        <div class="pill"><span>🎙️</span><div><b>실전 음성 인식 답변</b><small>실제 시험처럼 말하며 훈련</small></div></div>
+        <div class="pill"><span>🎯</span><div><b>핵심어 자동 채점</b><small>70점 통과 기준 즉시 확인</small></div></div>
+      </div>
+      <div class="phones">
+        <div class="phone p1"><img src="img/app-question.webp" alt="실제 앱 질문 화면"></div>
+        <div class="phone p2"><img src="img/app-result.webp" alt="실제 앱 채점 결과 화면 (72점 통과)"></div>
+      </div>
+      <a class="btn cta mob" href="practice/">🎙️ 무료 체험 20문항 지금 시작하기</a>
+      <div class="pills right">
+        <div class="pill"><span>📚</span><div><b>구술 277문항 전 문항 수록</b><small>기출 &amp; 출제 예상</small></div></div>
+        <div class="pill"><span>👥</span><div><b>생활·유소년·노인·장애인</b><small>전 트랙 수록</small></div></div>
+        <div class="pill"><span>📝</span><div><b>오답노트 &amp; 진도율 관리</b><small>70점 미만 문항 자동 정리</small></div></div>
+      </div>
     </div>
+
+    <a class="btn cta" href="practice/">🎙️ 무료 체험 20문항 지금 시작하기</a>
+    <p class="fine">회원가입 없이 무료 체험 · 한 번 구매로 277문항 전체 무제한 이용 · Google Play 스토어 출시 준비 중</p>
   </div>
 </header>
 
-<section class="app" id="app">
+<!-- 2. 문제 제기 -->
+<section class="pain">
   <div class="wrap">
-    <span class="badge">Android 앱</span>
-    <h2 style="margin-top:14px">최강파크골프 구술시험 연습</h2>
-    <p>수험서 「최강 파크골프」 저자가 직접 쓴 구술 277문항으로, 실제 시험처럼 말하며 연습할 수 있습니다.</p>
-    <ul>
-      <li>질문이 나오면 소리 내어 답하기 (음성 인식)</li>
-      <li>모범답안 비교와 핵심어 자동 채점 (70점 이상 통과)</li>
-      <li>생활스포츠지도사 기본 + 유소년·노인·장애인 스포츠지도사 문항 선택</li>
-      <li>오답노트, 진도율, 순서대로·랜덤·PART별 풀기</li>
-      <li>무료 체험(PART 03 앞 20문항) 후 한 번 구매로 전체 문항 이용</li>
-    </ul>
-    <p style="color:var(--mute);font-size:15px">Google Play 스토어 출시 준비 중입니다.</p>
-    <a class="btn" href="practice/">무료 체험 20문항</a> <a class="btn ghost" href="privacy/">개인정보처리방침</a>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>최강파크골프는</h2>
-    <p class="lead">파크골프 초보부터 지도자 준비생까지 함께하는 파크골프 채널입니다.<br>초보자도 쉽게 이해할 수 있는 레슨과 실전에 도움이 되는 규칙·이론 자료를 나눕니다.</p>
-    <div class="cards">
-      <a class="card ch yt" href="https://www.youtube.com/@%EC%B5%9C%EA%B0%95%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84" target="_blank" rel="noopener">
-        <h3>▶ 유튜브 최강파크골프</h3>
-        <p>구독자 1.2만 명 · 영상 250여 개<br>레슨 · 전국대회 · 구장정보 · 규칙해설, 그리고 <b>스포츠지도사 구술시험 대비</b> 영상까지.</p>
-        <span class="go">채널 보러 가기 →</span>
-      </a>
-      <a class="card ch" href="https://blog.naver.com/ssobusy-882" target="_blank" rel="noopener">
-        <h3>✍️ 네이버 블로그</h3>
-        <p>파크골프 레슨 · 경기규칙 · 구술시험 · 지도자 자격증 · 대회정보를 정리한 전문 블로그입니다.</p>
-        <span class="go">블로그 보러 가기 →</span>
-      </a>
-      <a class="card ch" href="https://band.us/n/a5a0bc98Z4YdE" target="_blank" rel="noopener">
-        <h3>👥 네이버 밴드</h3>
-        <p>함께 배우고 함께 성장하는 파크골프 모임 공간입니다. 소식과 정보를 가장 먼저 나눠요.</p>
-        <span class="go">밴드 참여하기 →</span>
-      </a>
-      <a class="card ch" href="https://smartstore.naver.com/bestparkgolf" target="_blank" rel="noopener">
-        <h3>🛒 스마트스토어</h3>
-        <p>최강파크골프가 고른 파크골프 용품과 굿즈를 만나 보세요.</p>
-        <span class="go">스토어 보러 가기 →</span>
-      </a>
+    <h2>"머릿속엔 분명 있는데,<br>질문이 떨어지는 순간 첫 마디가 막힙니다."</h2>
+    <div class="grid3">
+      <div class="pcard"><div class="ic">🗣️</div><h3>읽는 공부와 말하는 시험은 다릅니다</h3><p>눈으로 읽고 고개를 끄덕이는 것과, 질문을 듣고 소리 내어 핵심어를 담아 답하는 것은 전혀 다른 훈련입니다.</p></div>
+      <div class="pcard"><div class="ic">🎯</div><h3>핵심어가 빠지면 점수가 흔들립니다</h3><p>길게 둘러 말해도 핵심어가 빠지면 아쉽게 점수를 잃을 수 있습니다. 70점 통과 기준으로 내 답안에 핵심어가 들어갔는지 바로 확인해 보세요.</p></div>
+      <div class="pcard"><div class="ic">⏱️</div><h3>자투리 시간이 실전 훈련이 됩니다</h3><p>출퇴근길, 쉬는 시간, 잠들기 전. 언제든 스마트폰으로 질문을 듣고 말하며 실전 감각을 끌어올리세요.</p></div>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<!-- 3. 앱 핵심 기능 -->
+<section id="app">
+  <div class="wrap">
+    <span class="eyebrow">Android 앱</span>
+    <h2>합격을 부르는 실전 무기 5가지</h2>
+    <div class="feat-list">
+      <div class="feat"><div class="ic">📘</div><div><h3>2026년 출제 문제 포함 구술 277문항</h3><p>수험서 「최강 파크골프」 저자가 직접 쓴 277문항으로, 최신 경향까지 반영해 실전 구술시험에 대비합니다.</p></div></div>
+      <div class="feat"><div class="ic">🎙️</div><div><h3>음성 답변 &amp; 핵심어 자동 채점</h3><p>질문이 나오면 소리 내어 답하세요. 모범답안 비교와 핵심어 자동 채점(70점 이상 통과)으로 내 답안의 빈틈을 바로 찾아냅니다.</p></div></div>
+      <div class="feat"><div class="ic">👥</div><div><h3>골라서 연습하는 지도사 트랙</h3><p>생활스포츠지도사 기본 문항은 물론, 유소년·노인·장애인 스포츠지도사 문항까지 내가 준비하는 자격에 맞춰 고를 수 있습니다.</p></div></div>
+      <div class="feat"><div class="ic">📝</div><div><h3>70점 미만 오답노트 &amp; 스마트 풀이 모드</h3><p>70점을 넘지 못한 문항만 모이는 오답노트와 진도율 확인, 순서대로·랜덤 10문제·안 푼 문제·PART별 풀기로 시험 직전 약점만 빠르게 공략합니다.</p></div></div>
+      <div class="feat"><div class="ic">📶</div><div><h3>구매 후 오프라인 이용</h3><p>한 번 구매하면 인터넷이 없어도 문제 풀이와 채점을 이어갈 수 있어, 이동 중이나 현장에서도 끊김 없이 공부할 수 있습니다.</p><small>※ 음성 인식(말로 답하기)은 휴대폰 설정에 따라 인터넷 연결이 필요할 수 있어요.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 구매 & 체험 안내 -->
+<section class="steps">
+  <div class="wrap">
+    <h2>부담 없이 시작하세요</h2>
+    <div class="step-row">
+      <div class="step free">
+        <div class="no">1단계</div>
+        <h3>20문항 무료 체험</h3>
+        <p>PART 03 경기규칙과 벌타 앞 20문항을 무료로 먼저 말해 보세요. 음성 인식과 핵심어 채점 방식을 지금 이 홈페이지에서 바로 경험할 수 있어요.</p>
+        <a class="btn y" href="practice/">🎙️ 지금 바로 말해보기</a>
+      </div>
+      <div class="step">
+        <div class="no">2단계</div>
+        <h3>한 번 구매로 277문항 전체 개방</h3>
+        <p>복잡한 월 구독료 없이, 한 번 구매로 전체 문항과 오답노트·진도 관리 등 모든 학습 기능을 이용할 수 있습니다.</p>
+        <span class="soon">📱 Google Play 스토어 출시 준비 중</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 브랜드 -->
+<section class="brand">
+  <div class="wrap">
+    <h2>최강파크골프는</h2>
+    <p class="lead">파크골프 초보부터 지도자 시험 준비생까지 함께하는 파크골프 채널입니다. 현장에서 통하는 규칙과 이론을 바탕으로, 흔들리지 않는 합격을 돕는 실전 구술 연습 앱을 만듭니다.</p>
+    <div class="cards">
+      <a class="card yt" href="https://www.youtube.com/@%EC%B5%9C%EA%B0%95%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84" target="_blank" rel="noopener"><h3>▶ 유튜브</h3><p>구독자 1.2만 명 · 레슨 · 전국대회 · 구장정보 · 규칙해설 · 구술시험 대비</p><span class="go">채널 보러 가기 →</span></a>
+      <a class="card" href="https://blog.naver.com/ssobusy-882" target="_blank" rel="noopener"><h3>✍️ 네이버 블로그</h3><p>레슨 · 경기규칙 · 구술시험 · 지도자 자격증 · 대회정보</p><span class="go">블로그 보러 가기 →</span></a>
+      <a class="card" href="https://band.us/n/a5a0bc98Z4YdE" target="_blank" rel="noopener"><h3>👥 네이버 밴드</h3><p>함께 배우고 함께 성장하는 파크골프 모임</p><span class="go">밴드 참여하기 →</span></a>
+      <a class="card" href="https://smartstore.naver.com/bestparkgolf" target="_blank" rel="noopener"><h3>🛒 스마트스토어</h3><p>최강파크골프가 고른 용품과 굿즈</p><span class="go">스토어 보러 가기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
   <div class="wrap">
     <h2>문의</h2>
     <p>앱, 수험서, 강의 관련 문의는 이메일로 보내 주세요.<br>
@@ -122,7 +200,7 @@ footer dt{opacity:.75}footer dd{margin:0}
       <dt>사업자등록번호</dt><dd>467-04-03076</dd>
       <dt>이메일</dt><dd><a href="mailto:terrykim6500@gmail.com">terrykim6500@gmail.com</a></dd>
     </dl>
-    <p style="margin:16px 0 0"><a href="privacy/">개인정보처리방침</a> · © 2026 최강파크골프</p>
+    <p style="margin:16px 0 0"><a href="practice/">무료 체험 20문항</a> · <a href="privacy/">개인정보처리방침</a> · © 2026 최강파크골프</p>
   </div>
 </footer>
 </body>
