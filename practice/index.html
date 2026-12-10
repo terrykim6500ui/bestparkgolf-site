@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구술시험 무료 체험 20문항 · 최강파크골프</title>
+<meta name="description" content="파크골프 스포츠지도사 구술시험 무료 체험 20문항. 질문을 보고 말하거나 써서 답하면 핵심어로 바로 채점해 드립니다.">
+<link rel="icon" href="../logo.webp">
+<style>
+:root{--turf:#1d6b3c;--turf2:#14532d;--flag:#ffcc1f;--ink:#16201a;--mute:#5b6b61;--line:#dfe7e1;--bg:#f6f8f6;--ok:#1d7a3e;--bad:#c62f2f}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--turf)}
+a{color:var(--turf)}
+.top{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 16px 8px;color:#fff;text-decoration:none}
+.top img{width:110px;height:auto}.top b{font-size:22px;display:block}.top span{font-size:14px;opacity:.85}
+.card{max-width:760px;margin:12px auto 40px;background:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;background:#eef3ef;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.cnt{color:var(--mute);font-size:15px}
+h1{font-size:22px;line-height:1.45;margin:14px 0 6px}
+.link{background:none;border:0;color:var(--turf);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer;padding:0}
+.mic{display:block;margin:18px auto 6px;width:84px;height:84px;border-radius:50%;border:0;background:#2f8a52;color:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 0 #cfd8d2}
+.mic.on{background:var(--bad);animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.tip{text-align:center;color:var(--mute);font-size:14px;min-height:22px}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:16px;resize:vertical;margin-top:8px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.y{background:var(--flag)}.g{background:#eef3ef}.d{background:var(--turf);color:#fff}
+.score{display:flex;align-items:center;gap:16px}
+.ball{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:800;flex:none}
+.score h2{margin:0;font-size:22px}.score p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.kw{margin:12px 0 0}.kw small{color:var(--mute)}
+.k{display:inline-block;border-radius:999px;padding:4px 12px;margin:4px 4px 0 0;font-size:15px;font-weight:700}
+.k.h{background:#e3f1e7;color:var(--ok)}.k.m{background:#fbe4e4;color:var(--bad)}
+.box{background:#f2f6f3;border-radius:16px;padding:14px 18px;margin-top:14px;border-left:6px solid transparent;white-space:pre-line}
+.box b{display:block;margin-bottom:4px}
+.box.r{border-color:var(--bad)}.box.yl{border-color:var(--flag)}.box.gr{border-color:var(--turf)}
+details{margin-top:14px}summary{font-weight:700;cursor:pointer}
+.exp{white-space:pre-line;font-size:15px;color:#2b3a31;margin-top:8px}
+.end{text-align:center}.end h2{margin:6px 0}
+.cta{background:#fff8d6;border-radius:16px;padding:16px 18px;margin-top:18px;text-align:center}
+.cta b{display:block;font-size:18px}
+.hide{display:none}
+footer{text-align:center;color:#d8eadf;font-size:13px;padding:0 16px 30px}footer a{color:#fff}
+@media (max-width:520px){.card{margin:8px 10px 30px;padding:20px 16px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<a class="top" href="../"><img src="../logo.webp" alt="최강파크골프"><div><b>구술시험 무료 체험</b><span>질문 보고 말로 답하기 · 20문항</span></div></a>
+
+<main class="card">
+  <!-- 문제 화면 -->
+  <section id="vQ">
+    <div class="row"><span class="chip">PART 03 · 경기규칙과 벌타</span><span class="cnt" id="cnt"></span></div>
+    <h1 id="qText"></h1>
+    <button class="link" id="speak">🔊 질문 소리로 듣기</button>
+    <button class="mic" id="mic" aria-label="말로 답하기">🎤</button>
+    <div class="tip" id="tip">버튼을 누르고 말해 보세요. (글로 써도 돼요)</div>
+    <textarea id="ans" placeholder="말한 내용이 여기에 적혀요. 직접 써도 되고, 휴대폰 키보드의 음성입력 버튼을 눌러 말해도 돼요."></textarea>
+    <div class="btns"><button class="btn y" id="check">확인하기</button><button class="btn g" id="skip">모르겠어요 (답 보기)</button></div>
+  </section>
+
+  <!-- 채점 화면 -->
+  <section id="vR" class="hide">
+    <div class="score"><div class="ball" id="ball"></div><div><h2 id="verdict"></h2><p>핵심어 대조 채점 · 70점 이상 통과</p></div></div>
+    <p id="fb" style="font-weight:700;margin:14px 0 0"></p>
+    <div class="kw" id="hitW"><small>말한 핵심어</small><div id="hit"></div></div>
+    <div class="kw" id="missW"><small>빠진 핵심어</small><div id="miss"></div></div>
+    <div class="box" id="myBox"><b>내 답변</b><span id="my"></span></div>
+    <div class="box r"><b>시험 답변 (모범답안)</b><span id="model"></span></div>
+    <div class="box yl"><b>핵심 암기</b><span id="key"></span></div>
+    <div class="box gr"><b>한 줄 암기법</b><span id="mn"></span></div>
+    <details><summary>자세한 설명 보기</summary><div class="exp" id="exp"></div></details>
+    <div class="btns"><button class="btn g" id="again">다시 말해보기</button><button class="btn y" id="next">다음 문제</button></div>
+  </section>
+
+  <!-- 끝 화면 -->
+  <section id="vEnd" class="hide end">
+    <div style="font-size:46px">⛳</div>
+    <h2>무료 체험 20문항을 모두 풀었어요!</h2>
+    <p id="sum" class="cnt"></p>
+    <div class="cta"><b>전체 277문항은 앱에서</b>생활스포츠지도사 + 유소년·노인·장애인 스포츠지도사 구술 277문항, 오답노트, 진도 관리까지.<br>Google Play 스토어 출시 준비 중입니다.</div>
+    <div class="btns"><button class="btn g" id="restart">처음부터 다시</button><a class="btn d" href="../" style="text-decoration:none;display:block">홈으로</a></div>
+  </section>
+</main>
+<footer>문항 출처: 수험서 「최강 파크골프」 · © 2026 최강파크골프 · <a href="../privacy/">개인정보처리방침</a></footer>
+
+<script src="questions.js"></script>
+<script>
+(function(){
+const Q=window.PG_TRIAL||[],$=id=>document.getElementById(id);
+let cur=0,results={},rec=null,listening=false;
+
+/* ---- 채점 (앱과 같은 방식) ---- */
+function keywords(k){const parts=String(k||"").replace(/\([^)]*\)/g,m=>" / "+m.slice(1,-1)+" / ").split(/[\/·,+=→\n]|\s[-–—]\s| 및 | 또는 /);
+  const out=[];parts.forEach(s=>{s=s.replace(/[①-⑩"“”'‘’:：!?.\[\]]/g,"").replace(/^\s*(원인|교정|장점|단점)\s*/,"").trim();
+    if(s.length>=2&&s.length<=22&&!out.includes(s))out.push(s)});return out.slice(0,14)}
+const norm=s=>String(s).replace(/\s+/g,"").toLowerCase();
+const unify=s=>String(s).toLowerCase().replace(/(\d+)\s*m(?![a-z])/g,"$1미터").replace(/(\d+)\s*cm/g,"$1센티");
+const PART=/(으로|에서|까지는|까지|부터|에게|은|는|이|가|을|를|의|에|로|와|과|도|만|시)$/;
+function toks(k){return unify(k).split(/[\s~∼\-–—]+/).map(t=>t.replace(/[^0-9a-z가-힣]/g,"")).map(t=>t.length>2?t.replace(PART,""):t).filter(Boolean)}
+function tokHit(t,A){return t.length<=2?A.includes(t):A.includes(t.slice(0,Math.ceil(t.length*0.6)))}
+function bigrams(s){const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o}
+function grade(q,a){const ks=keywords(q.key),A=norm(unify(a));const hit=[],miss=[];let part=0;
+  ks.forEach(k=>{const ts=toks(k);let w=0,h=0;ts.forEach(t=>{const x=t.length===1&&!/\d/.test(t)?0.5:1;w+=x;if(tokHit(t,A))h+=x});const r=w?h/w:0;
+    part+=Math.min(1,r/0.7);(r>=0.55)?hit.push(k):miss.push(k)});
+  const kw=ks.length?part/ks.length:0;
+  const M=bigrams(norm(unify(q.answer||""))),U=bigrams(A);let same=0;M.forEach(b=>{if(U.has(b))same++});
+  const sim=M.size?Math.min(1,same/M.size/0.8):0;
+  return{score:Math.round(Math.max(kw,(kw+sim)/2)*100),hit,miss}}
+
+/* ---- 화면 ---- */
+function show(id){["vQ","vR","vEnd"].forEach(v=>$(v).classList.toggle("hide",v!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function ask(){stopMic();const q=Q[cur];$("cnt").textContent="Q"+String(q.n).padStart(3,"0")+" · "+(cur+1)+"/"+Q.length;
+  $("qText").textContent=q.q;$("ans").value="";$("tip").textContent=rec?"버튼을 누르고 말해 보세요. (글로 써도 돼요)":"이 브라우저는 말로 답하기를 지원하지 않아요. 글로 쓰거나 키보드의 🎤를 써 주세요.";show("vQ")}
+function chips(el,arr,cls){el.innerHTML="";arr.forEach(t=>{const s=document.createElement("span");s.className="k "+cls;s.textContent=(cls==="h"?"✓ ":"✗ ")+t;el.appendChild(s)})}
+function check(skip){stopMic();const q=Q[cur],a=$("ans").value.trim();
+  const g=skip||!a?{score:0,hit:[],miss:keywords(q.key)}:grade(q,a);results[q.n]=g.score;
+  const pass=g.score>=70;$("ball").textContent=g.score;$("ball").style.background=pass?"var(--ok)":"var(--bad)";
+  $("verdict").textContent=skip?"모범답안을 확인해 보세요":pass?"잘했어요! 통과":"조금만 더! 다시 도전해 봐요";
+  $("fb").textContent=skip?"모범답안을 소리 내어 읽고 다시 도전해 보세요.":!a?"답변이 비어 있어요.":g.miss.length?"빠진 핵심어를 넣어서 다시 말해 보세요.":"핵심어를 모두 말했어요!";
+  chips($("hit"),g.hit,"h");chips($("miss"),g.miss,"m");$("hitW").classList.toggle("hide",!g.hit.length);$("missW").classList.toggle("hide",!g.miss.length);
+  $("myBox").classList.toggle("hide",!a);$("my").textContent=a;$("model").textContent=q.answer;$("key").textContent=q.key;$("mn").textContent=q.mn;$("exp").textContent=q.exp;
+  document.querySelector("details").open=false;show("vR")}
+function next(){if(cur<Q.length-1){cur++;ask()}else{const v=Object.values(results),p=v.filter(s=>s>=70).length;$("sum").textContent=`통과 ${p}문항 / 푼 문항 ${v.length}문항`;show("vEnd")}}
+
+/* ---- 읽어주기·말하기 (브라우저 기능) ---- */
+$("speak").onclick=()=>{try{const u=new SpeechSynthesisUtterance(Q[cur].q);u.lang="ko-KR";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$("tip").textContent="이 브라우저에서는 소리 듣기가 안 돼요."}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){rec=new SR();rec.lang="ko-KR";rec.interimResults=true;rec.continuous=true;let base="";
+  rec.onstart=()=>{listening=true;base=$("ans").value?$("ans").value+" ":"";$("mic").classList.add("on");$("tip").textContent="듣고 있어요… 다 말하면 다시 누르세요"};
+  rec.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$("ans").value=base+t};
+  rec.onerror=e=>{$("tip").textContent=e.error==="not-allowed"?"마이크 권한을 허용해 주세요. (주소창 왼쪽 자물쇠 → 마이크)":"음성 인식이 멈췄어요. 다시 눌러 주세요."};
+  rec.onend=()=>{listening=false;$("mic").classList.remove("on")}}
+function stopMic(){if(rec&&listening){try{rec.stop()}catch(e){}}}
+$("mic").onclick=()=>{if(!rec){$("tip").textContent="이 브라우저는 말로 답하기를 지원하지 않아요. 크롬에서 열거나 글로 써 주세요.";return}
+  if(listening)stopMic();else{try{rec.start()}catch(e){}}};
+
+$("check").onclick=()=>check(false);$("skip").onclick=()=>check(true);
+$("again").onclick=ask;$("next").onclick=next;$("restart").onclick=()=>{cur=0;results={};ask()};
+ask();
+})();
+</script>
+</body>
+</html>
