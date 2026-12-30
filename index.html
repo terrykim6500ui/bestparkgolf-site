@@ -18,262 +18,83 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--turf:#1d6b3c;--turf2:#14532d;--flag:#ffcc1f;--ink:#16201a;--mute:#5b6b61;--line:#dfe7e1;--bg:#f6f8f6}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.75 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--turf)}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-section{padding:56px 0}
-h2{font-size:28px;line-height:1.4;margin:0 0 20px}
-.eyebrow{display:inline-block;background:var(--flag);color:var(--ink);font-weight:700;border-radius:999px;padding:5px 16px;font-size:15px;margin-bottom:14px}
-.btn{display:inline-block;background:var(--turf);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 24px}
-.btn.y{background:var(--flag);color:var(--ink)}
-
-/* 1. 히어로 */
-.hero{background:radial-gradient(ellipse at 50% 30%,#2a8550 0%,#1d6b3c 45%,#123f24 100%);color:#fff;text-align:center;padding:36px 0 54px;overflow:hidden}
-.hero .logo{width:200px;max-width:52%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.hero .ask{font-size:20px;font-weight:700;margin:14px 0 4px;opacity:.95}
-.hero h1{font-size:44px;line-height:1.25;margin:6px 0 16px;font-weight:900;text-shadow:0 3px 8px rgba(0,0,0,.35)}
-.gold{background:linear-gradient(180deg,#fff2b0 0%,#f2c94c 45%,#c9952a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ribbon{display:inline-block;background:linear-gradient(90deg,#c9952a,#ffe48a 30%,#ffe48a 70%,#c9952a);color:#1b1b1b;font-weight:800;font-size:20px;padding:10px 34px;transform:skewX(-12deg);box-shadow:0 6px 16px rgba(0,0,0,.3)}
-.hero .appname{font-size:22px;font-weight:800;margin:16px 0 0}
-.stage{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:30px auto 10px;max-width:1000px}
-.phones{position:relative;width:360px;height:330px}
-.phone{position:absolute;width:190px;border-radius:26px;background:#111;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.phone img{display:block;width:100%;border-radius:18px}
-.phone.p1{left:0;top:30px;transform:rotate(-7deg)}
-.phone.p2{right:0;top:0;transform:rotate(6deg)}
-.pills{display:flex;flex-direction:column;gap:12px}
-.pill{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(10,40,22,.55);border:1.5px solid #d8b45a;border-radius:16px;padding:12px 14px}
-.pill span{font-size:24px;flex:none}
-.pill b{display:block;font-size:16px;line-height:1.35}.pill small{display:block;font-size:13px;opacity:.8}
-.medal{align-self:center;background:linear-gradient(160deg,#ffe9a0,#d4a43a);color:#2a2109;border-radius:18px 18px 40px 40px;padding:14px 18px;font-size:26px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.medal b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
-.btn.cta{background:linear-gradient(180deg,#ffe48a,#f2c94c 55%,#d9a93a);color:#1b1b1b;font-size:21px;padding:17px 34px;border-radius:999px;margin-top:26px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
-.hero .fine{font-size:14px;opacity:.85;margin:16px 0 0}
-.btn.cta.mob{display:none}
-@media (max-width:860px){.stage{grid-template-columns:1fr;justify-items:center}.pills{width:100%;max-width:420px}.phones{order:1}.btn.cta.mob{display:inline-block;order:2;margin:4px 0 10px}.pills.left{order:3}.pills.right{order:4}.medal{display:none}}
-@media (max-width:600px){.hero h1{font-size:30px}.hero .ask{font-size:16px}.ribbon{font-size:15px;padding:8px 18px}.hero .appname{font-size:18px}.phones{width:300px;height:280px}.phone{width:158px}.btn.cta{font-size:17px;padding:15px 22px}}
-
-/* 2. 문제 제기 */
-.pain{background:#fff}
-.pain h2{text-align:center}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.pcard{background:var(--bg);border-radius:18px;padding:22px}
-.pcard .ic{font-size:30px}
-.pcard h3{margin:6px 0 8px;font-size:19px}
-.pcard p{margin:0;color:var(--mute);font-size:16px}
-
-/* 3. 핵심 기능 */
-.feat-list{display:grid;gap:14px}
-.feat{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.feat .ic{font-size:30px;flex:none;width:44px;text-align:center}
-.feat h3{margin:0 0 4px;font-size:19px}
-.feat p{margin:0;color:var(--mute);font-size:16px}
-.feat small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
-
-/* 4. 구매·체험 안내 */
-.steps{background:#fff}
-.step-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:4px}
-.step{border-radius:20px;padding:24px;border:2px solid var(--line)}
-.step.free{border-color:var(--flag);background:#fffbea}
-.step .no{font-weight:800;color:var(--turf);font-size:15px}
-.step h3{margin:6px 0 8px;font-size:21px}
-.step p{margin:0 0 14px;color:var(--mute);font-size:16px}
-.step .soon{display:inline-block;background:#eef3ef;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
-
-/* 5. 브랜드 */
-.brand .lead{color:var(--mute);margin:-6px 0 22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s}
-a.card:hover{transform:translateY(-3px);border-color:var(--turf)}
-.card h3{margin:0 0 6px;font-size:18px}.card.yt h3{color:#c4302b}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.card .go{display:inline-block;margin-top:10px;color:var(--turf);font-weight:700;font-size:14px}
-
-.who{background:#fff}
-.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.who-card{background:var(--bg);border-radius:18px;padding:22px 22px 20px;border-left:5px solid var(--flag)}
-.who-card .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--turf);background:#e6f2ea;border-radius:999px;padding:2px 12px;margin-bottom:8px}
-.who-card h3{margin:0 0 6px;font-size:19px}
-.who-card p{margin:0;color:var(--mute);font-size:16px}
-.who .note{margin:18px 0 0;font-size:14px;color:var(--mute);text-align:center}
-@media (max-width:700px){.who-grid{grid-template-columns:1fr}}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
-.faq h3{font-size:19px;margin:28px 0 10px;color:var(--turf)}
-.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q. ";color:var(--turf)}
-.faq details[open] summary{border-bottom:1px solid var(--line)}
-.faq details p{margin:12px 0 16px;color:var(--mute);font-size:16px}
-.contact{background:#fff;border-top:1px solid var(--line)}
-footer{background:var(--turf2);color:#dfeee4;padding:32px 0;font-size:14px}
-footer a{color:#fff}
-footer dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:12px 0 0}
-footer dt{opacity:.75}footer dd{margin:0}
-@media (max-width:600px){.hero h1{font-size:26px}.hero .sub{font-size:16px}h2{font-size:23px}section{padding:42px 0}.hero .btn{font-size:17px;padding:15px 20px}}
+:root{color-scheme:light;--ink:#10291b;--mute:#3b5044;--deep:#0f4a2a;--leaf:#2f8a4b;--mint:#e4f4e2;--red:#cf3a12;--line:#d5e3d6}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{max-width:100%}a{color:inherit}h1,h2,h3,p{margin:0}
+.in{max-width:1180px;margin:0 auto}.band{padding:clamp(64px,8vw,120px) max(5vw,20px)}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.16;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.8vw,48px);line-height:1.22;font-weight:800;letter-spacing:-.03em}
+h3{font-size:21px;line-height:1.4;font-weight:700;letter-spacing:-.015em}
+.sub{color:var(--mute);margin-top:16px;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 28px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:19px;text-decoration:none;transition:background .15s}.btn:hover{background:#ad2e0c}
+a:focus-visible,summary:focus-visible{outline:3px solid #10291b;outline-offset:3px;border-radius:6px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
+nav .in{display:flex;align-items:center;gap:28px;height:78px}nav img{height:58px;display:block}nav .sp{flex:1}
+nav a{text-decoration:none;font-weight:600;font-size:17px}nav .btn{min-height:46px;padding:0 18px;color:#fff;border-radius:11px}
+.hero{position:relative;overflow:hidden;background:#eef2e6;padding:0 max(5vw,20px)}.scene{position:absolute;inset:0;width:100%;height:100%}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 100%}.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;min-height:790px}
+.kick{font-size:clamp(19px,2vw,24px)!important;font-weight:800;color:var(--deep);margin:0 0 14px!important}.say{padding:52px 0 240px}.say .now{font-size:17px;line-height:1.7;margin:20px 0 0}.phs{align-self:end;display:flex;gap:18px;justify-content:center;align-items:flex-end}.phs .ph+.ph{margin-bottom:0}.au{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}.au p{font-size:20px;line-height:1.75;color:var(--mute)}.exam{background:linear-gradient(90deg,#0f4a2a 34%,#0f4a2ae0 48%,#0f4a2a55 68%,#0f4a2a40),url(img/exam.webp) 100% 30%/auto 118% no-repeat var(--deep);color:#fff;padding:0 max(5vw,20px)}.exam .in{min-height:600px;display:flex;align-items:center}.et{max-width:470px;padding:60px 0}.et p{font-size:20px;line-height:1.75;margin:20px 0 30px;color:#e6f1e8}.bar{display:none}.more>summary{margin-top:36px;min-height:62px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:14px;padding:0 20px}.more>summary::after{line-height:1}.say p{font-size:20px;margin:22px 0 32px;max-width:27em}.say small{display:block;margin-top:16px;font-size:16px;font-weight:500}
+.ph{margin:0;flex:1;max-width:292px;background:#0c1a12;border-radius:34px 34px 0 0;padding:9px 9px 0;box-shadow:0 0 40px rgba(9,48,26,.3)}.ph img{display:block;height:auto;border-radius:26px 26px 0 0}.phs .ph:first-child{max-height:470px;overflow:hidden}
+.xx{text-align:left;background:var(--mint);border-radius:18px;padding:16px 18px;margin-top:20px;font-size:17px;line-height:1.55}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.st{list-style:none;margin:36px 0 0;padding:0}.st li{padding:20px 0;border-top:1px solid var(--line)}.st p{color:var(--mute);margin-top:4px}
+.res{background:var(--mint);border-radius:28px;padding:clamp(24px,3.4vw,44px)}.res .sc{display:flex;align-items:baseline;gap:14px}.res .sc b{font-size:clamp(84px,10vw,128px);line-height:.95;letter-spacing:-.05em;font-weight:800;color:var(--deep)}.res .sc span{font-size:21px;font-weight:700}
+.res .qq{color:var(--mute);margin:18px 0 12px;font-size:17px}.res .my{font-size:20px;line-height:1.7}.res mark{background:#ffe27a;color:inherit;padding:2px 5px;border-radius:5px;font-weight:700}
+.res dl{margin:24px 0 0;border-top:1px solid #b9d8bb;padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:17px}.res dt{font-weight:700}.res dd{margin:0}.res .no{color:#a92a0c}
+.dark{background:var(--deep);color:#fff}.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.nums b{display:block;font-size:clamp(48px,6.4vw,84px);line-height:1.05;font-weight:800;letter-spacing:-.045em}.nums i{font-style:normal;font-size:.42em;letter-spacing:-.02em;margin-left:3px}.nums span{display:block;margin-top:8px;color:#cfe6d3}
+.ft{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px)}.ft ul,.wh{list-style:none;margin:0;padding:0}.ft li{padding:24px 0;border-bottom:1px solid var(--line)}.ft li:first-child{padding-top:6px}.ft li p,.wh p{color:var(--mute);margin-top:6px}
+.leaf{background:var(--mint)}.wh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
+.buy{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-radius:28px;overflow:hidden}.buy>div{padding:clamp(28px,4vw,52px)}.buy .a{background:#ffd84a}.buy .b{background:var(--deep);color:#fff}.buy strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.2;letter-spacing:-.03em}.buy p{margin:14px 0 28px}.buy .soon{font-weight:700;display:inline-flex;align-items:center;min-height:58px;padding:0 24px;border:2px solid #7fae8d;border-radius:14px}
+.ch{margin-top:36px;border-top:2px solid var(--ink)}.ch a{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none}.ch a:hover{background:var(--mint)}.ch b{font-size:21px}.ch span{color:var(--mute)}.ch em{font-style:normal;font-weight:700;color:var(--red)}
+.faq{background:#f3f8f1}.fg{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:12px 40px;margin-top:44px}.fg h3{padding-top:18px}.fg details{border-bottom:1px solid #c9dccb}.fg details:first-child{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;padding:18px 0;font-weight:600;font-size:19px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1.1;font-weight:400;color:var(--red)}details[open] summary::after{content:"−"}.fg details p{padding:0 44px 22px 0;color:var(--mute)}
+.ct a{display:inline-block;margin-top:18px;font-size:clamp(20px,3vw,34px);font-weight:700;letter-spacing:-.02em;text-underline-offset:6px}
+footer{background:#0a3019;color:#cfe0d3;padding:44px max(5vw,20px);font-size:16px}footer strong{color:#fff}footer p{margin-top:8px}
+@media(max-width:860px){nav .l{display:none}.hero .in{grid-template-columns:1fr;gap:0}.say{padding:48px 0 36px}.say p{font-size:19px;margin:18px 0 26px}.phs{gap:10px;padding-bottom:0}.ph{border-radius:24px 24px 0 0;padding:6px 6px 0}.ph img{border-radius:18px 18px 0 0}.phs .ph:first-child{max-height:none}.say .btn,.buy .btn{width:100%;justify-content:center;font-size:20px;min-height:62px}.au{grid-template-columns:1fr}.exam{background:linear-gradient(#0f4a2a26,#0f4a2a40 200px,#0f4a2a 330px),url(img/exam.webp) 48% 0/max(100vw,468px) auto no-repeat var(--deep)}.exam .in{min-height:0}.et{max-width:none;padding:310px 0 56px}.et .btn{width:100%;font-size:20px;min-height:62px;justify-content:center}.bar{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;justify-content:center;font-size:20px;box-shadow:0 6px 24px rgba(16,41,27,.35);transform:translateY(160%);visibility:hidden;transition:transform .2s}.bar.on{transform:none;visibility:visible}footer{padding-bottom:110px}nav .btn{display:none}.pic{display:none}.hero{background:linear-gradient(#f1f2e8 0 50%,#55701f 50%,#3d5a1c)}.say{margin:0 calc(50% - 50vw);padding:40px max(5vw,20px) 172px;background:linear-gradient(#f1f2e8 calc(100% - 330px),#f1f2e800 calc(100% - 190px)),url(img/course.webp) 44% 100%/auto 400px no-repeat #f1f2e8}.phs{margin-top:-20px;position:relative}.two,.ft,.fg{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.wh,.buy{grid-template-columns:1fr}.wh{gap:26px}.ch a{grid-template-columns:1fr auto;gap:4px 14px}.ch span{grid-row:2;grid-column:1/-1}.fg{gap:8px}}
+@media(min-width:1500px){.exam{background:linear-gradient(90deg,#0f4a2a 39%,#0f4a2ad9 50%,#0f4a2a55 68%,#0f4a2a40),url(img/exam.webp) 100% 20%/auto 900px no-repeat var(--deep)}}
+@media(min-width:861px) and (max-width:1120px){.et{max-width:370px}.exam{background-position:0 0,right -150px top 30%}.pic{object-position:40% 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-
-<!-- 1. 히어로 -->
-<header class="hero">
-  <div class="wrap">
-    <img class="logo" src="logo.webp" alt="최강파크골프 로고">
-    <p class="ask">눈으로만 외운 답안, 면접관 앞에서 말이 나옵니까?</p>
-    <h1><span class="gold">파크골프</span> 스포츠지도사<br><span class="gold">구술시험</span> 기출 완벽 반영</h1>
-    <div class="ribbon">2026년 기출문제까지 빠짐없이 모았습니다</div>
-    <p class="appname">최강파크골프 구술시험 연습 앱</p>
-
-    <div class="stage">
-      <div class="pills left">
-        <div class="medal">🏅<b>2026년 기출<br>완벽 반영</b></div>
-        <div class="pill"><span>🎙️</span><div><b>실전 음성 인식 답변</b><small>실제 시험처럼 말하며 훈련</small></div></div>
-        <div class="pill"><span>🎯</span><div><b>핵심어 자동 채점</b><small>70점 통과 기준 즉시 확인</small></div></div>
-      </div>
-      <div class="phones">
-        <div class="phone p1"><img src="img/app-question.webp" alt="실제 앱 질문 화면"></div>
-        <div class="phone p2"><img src="img/app-result.webp" alt="실제 앱 채점 결과 화면 (72점 통과)"></div>
-      </div>
-      <a class="btn cta mob" href="practice/">🎙️ 무료 체험 20문항 지금 시작하기</a>
-      <div class="pills right">
-        <div class="pill"><span>📚</span><div><b>구술 283문항 전 문항 수록</b><small>기출 &amp; 출제 예상</small></div></div>
-        <div class="pill"><span>👥</span><div><b>생활·유소년·노인·장애인</b><small>전 트랙 수록</small></div></div>
-        <div class="pill"><span>📝</span><div><b>오답노트 &amp; 진도율 관리</b><small>70점 미만 문항 자동 정리</small></div></div>
-      </div>
-    </div>
-
-    <a class="btn cta" href="practice/">🎙️ 무료 체험 20문항 지금 시작하기</a>
-    <p class="fine">회원가입 없이 무료 체험 · 한 번 구매로 283문항 전체 무제한 이용 · Google Play 스토어 출시 준비 중</p>
-  </div>
-</header>
-
-<!-- 2. 문제 제기 -->
-<section class="pain">
-  <div class="wrap">
-    <h2>"머릿속엔 분명 있는데,<br>질문이 떨어지는 순간 첫 마디가 막힙니다."</h2>
-    <div class="grid3">
-      <div class="pcard"><div class="ic">🗣️</div><h3>읽는 공부와 말하는 시험은 다릅니다</h3><p>눈으로 읽고 고개를 끄덕이는 것과, 질문을 듣고 소리 내어 핵심어를 담아 답하는 것은 전혀 다른 훈련입니다.</p></div>
-      <div class="pcard"><div class="ic">🎯</div><h3>핵심어가 빠지면 점수가 흔들립니다</h3><p>길게 둘러 말해도 핵심어가 빠지면 아쉽게 점수를 잃을 수 있습니다. 70점 통과 기준으로 내 답안에 핵심어가 들어갔는지 바로 확인해 보세요.</p></div>
-      <div class="pcard"><div class="ic">⏱️</div><h3>자투리 시간이 실전 훈련이 됩니다</h3><p>출퇴근길, 쉬는 시간, 잠들기 전. 언제든 스마트폰으로 질문을 듣고 말하며 실전 감각을 끌어올리세요.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. 앱 핵심 기능 -->
-<section id="app">
-  <div class="wrap">
-    <span class="eyebrow">Android 앱</span>
-    <h2>합격을 부르는 실전 무기 5가지</h2>
-    <div class="feat-list">
-      <div class="feat"><div class="ic">📘</div><div><h3>2026년 출제 문제 포함 구술 283문항</h3><p>수험서 「최강 파크골프」 저자가 직접 쓴 283문항으로, 최신 경향까지 반영해 실전 구술시험에 대비합니다.</p></div></div>
-      <div class="feat"><div class="ic">🎙️</div><div><h3>음성 답변 &amp; 핵심어 자동 채점</h3><p>질문이 나오면 소리 내어 답하세요. 모범답안 비교와 핵심어 자동 채점(70점 이상 통과)으로 내 답안의 빈틈을 바로 찾아냅니다.</p></div></div>
-      <div class="feat"><div class="ic">👥</div><div><h3>골라서 연습하는 지도사 트랙</h3><p>생활스포츠지도사 기본 문항은 물론, 유소년·노인·장애인 스포츠지도사 문항까지 내가 준비하는 자격에 맞춰 고를 수 있습니다.</p></div></div>
-      <div class="feat"><div class="ic">📝</div><div><h3>70점 미만 오답노트 &amp; 스마트 풀이 모드</h3><p>70점을 넘지 못한 문항만 모이는 오답노트와 진도율 확인, 순서대로·랜덤 10문제·안 푼 문제·PART별 풀기로 시험 직전 약점만 빠르게 공략합니다.</p></div></div>
-      <div class="feat"><div class="ic">📶</div><div><h3>구매 후 오프라인 이용</h3><p>한 번 구매하면 인터넷이 없어도 문제 풀이와 채점을 이어갈 수 있어, 이동 중이나 현장에서도 끊김 없이 공부할 수 있습니다.</p><small>※ 음성 인식(말로 답하기)은 휴대폰 설정에 따라 인터넷 연결이 필요할 수 있어요.</small></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 이런 분께 맞아요 -->
-<section class="who">
-  <div class="wrap">
-    <h2>이런 분께 딱 맞아요</h2>
-    <div class="who-grid">
-      <div class="who-card"><span class="tag">눈으로만 공부한 분</span><h3>읽을 땐 아는데, 말하면 핵심어가 빠진다면</h3><p>질문을 듣고 소리 내어 답하면 빠진 핵심어가 바로 표시돼요. 70점 통과 기준과 함께 ‘무엇을 더 말해야 하는지’가 보입니다.</p></div>
-      <div class="who-card"><span class="tag">직장인 수험생</span><h3>같이 연습할 상대가 없다면</h3><p>출퇴근길이나 쉬는 시간에 혼자서도 질문 듣고 말하기를 반복할 수 있어요. 앱이 연습 상대가 되어 줍니다.</p></div>
-      <div class="who-card"><span class="tag">전체 틀을 잡고 싶은 분</span><h3>빠뜨리는 영역 없이 준비하고 싶다면</h3><p>2026년 출제 문제를 포함한 283문항이 파트별로 정리돼 있어, 시험 범위 전체를 한 번에 훑을 수 있어요.</p></div>
-      <div class="who-card"><span class="tag">시험 직전 집중 학습</span><h3>약점만 빠르게 다시 보고 싶다면</h3><p>70점이 안 나온 문항은 오답노트에 자동으로 모여요. 랜덤 문제로 섞어 풀며 약한 부분만 골라 반복하세요.</p></div>
-      <div class="who-card"><span class="tag">유소년·노인·장애인 준비생</span><h3>내 자격에 맞는 문항만 보고 싶다면</h3><p>생활스포츠지도사 기본 문항에 더해 유소년·노인·장애인 트랙을 골라, 준비하는 자격에 맞춰 연습할 수 있어요.</p></div>
-      <div class="who-card"><span class="tag">구매가 망설여지는 분</span><h3>먼저 써 보고 결정하고 싶다면</h3><p>PART 03 앞 20문항을 무료로 먼저 말해 보세요. 채점 방식이 맞으면 한 번 구매로 283문항 전체를 이용하면 됩니다.</p></div>
-    </div>
-    <p class="note">실제 사용 후기는 출시 후 이용해 주신 분들께 받아 이곳에 소개할 예정입니다.</p>
-  </div>
-</section>
-
-<!-- 4. 구매 & 체험 안내 -->
-<section class="steps">
-  <div class="wrap">
-    <h2>부담 없이 시작하세요</h2>
-    <div class="step-row">
-      <div class="step free">
-        <div class="no">1단계</div>
-        <h3>20문항 무료 체험</h3>
-        <p>PART 03 경기규칙과 벌타 앞 20문항을 무료로 먼저 말해 보세요. 음성 인식과 핵심어 채점 방식을 지금 이 홈페이지에서 바로 경험할 수 있어요.</p>
-        <a class="btn y" href="practice/">🎙️ 지금 바로 말해보기</a>
-      </div>
-      <div class="step">
-        <div class="no">2단계</div>
-        <h3>한 번 구매로 283문항 전체 개방</h3>
-        <p>복잡한 월 구독료 없이, 한 번 구매로 전체 문항과 오답노트·진도 관리 등 모든 학습 기능을 이용할 수 있습니다.</p>
-        <span class="soon">📱 Google Play 스토어 출시 준비 중</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. 브랜드 -->
-<section class="brand">
-  <div class="wrap">
-    <h2>최강파크골프는</h2>
-    <p class="lead">파크골프 초보부터 지도자 시험 준비생까지 함께하는 파크골프 채널입니다. 현장에서 통하는 규칙과 이론을 바탕으로, 흔들리지 않는 합격을 돕는 실전 구술 연습 앱을 만듭니다.</p>
-    <div class="cards">
-      <a class="card yt" href="https://www.youtube.com/@%EC%B5%9C%EA%B0%95%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84" target="_blank" rel="noopener"><h3>▶ 유튜브</h3><p>구독자 1.2만 명 · 레슨 · 전국대회 · 구장정보 · 규칙해설 · 구술시험 대비</p><span class="go">채널 보러 가기 →</span></a>
-      <a class="card" href="https://blog.naver.com/ssobusy-882" target="_blank" rel="noopener"><h3>✍️ 네이버 블로그</h3><p>레슨 · 경기규칙 · 구술시험 · 지도자 자격증 · 대회정보</p><span class="go">블로그 보러 가기 →</span></a>
-      <a class="card" href="https://band.us/n/a5a0bc98Z4YdE" target="_blank" rel="noopener"><h3>👥 네이버 밴드</h3><p>함께 배우고 함께 성장하는 파크골프 모임</p><span class="go">밴드 참여하기 →</span></a>
-      <a class="card" href="https://smartstore.naver.com/bestparkgolf" target="_blank" rel="noopener"><h3>🛒 스마트스토어</h3><p>최강파크골프가 고른 용품과 굿즈</p><span class="go">스토어 보러 가기 →</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 자주 묻는 질문 -->
-<section class="faq" id="faq">
-  <div class="wrap">
-    <h2>자주 묻는 질문</h2>
-    <h3>앱과 구매</h3>
-    <details><summary>어떤 휴대폰에서 쓸 수 있나요?</summary><p>안드로이드 휴대폰(갤럭시 등)에서 Google Play로 설치해 쓸 수 있어요. 아이폰 앱은 아직 준비 중입니다. 홈페이지 무료 체험은 크롬이나 삼성 인터넷에서 가장 잘 됩니다.</p></details>
-    <details><summary>회원가입이 필요한가요?</summary><p>아니요. 회원가입 없이 바로 체험하고 공부할 수 있어요. 구매는 휴대폰의 Google 계정으로 처리됩니다.</p></details>
-    <details><summary>매달 돈이 나가나요?</summary><p>아니요. 월 구독이 아니라 한 번만 구매하면 283문항 전체를 계속 이용할 수 있어요.</p></details>
-    <details><summary>휴대폰을 바꾸면 다시 사야 하나요?</summary><p>아니요. 같은 Google 계정으로 로그인한 뒤 앱에서 ‘구매 복원’을 누르면 전체 문항이 다시 열려요.</p></details>
-    <details><summary>인터넷이 없어도 되나요?</summary><p>구매 후 처음 한 번은 인터넷이 필요해요. 그 뒤 문제 보기와 채점은 인터넷 없이 되고, 음성 인식은 휴대폰에 따라 인터넷이 필요할 수 있어요.</p></details>
-    <details><summary>채점 점수가 실제 시험 점수인가요?</summary><p>아니요. 답변에 핵심어가 얼마나 들어갔는지와 모범답안과 얼마나 비슷한지를 보는 연습용 점수예요. 70점 이상이면 통과로 표시되고, 70점 미만 문항은 오답노트에 모여요.</p></details>
-    <details><summary>환불은 어떻게 하나요?</summary><p>Google Play 환불 정책을 따릅니다. Google Play에서 직접 환불을 요청할 수 있고, 어려우면 아래 이메일로 문의해 주세요.</p></details>
-    <details><summary>새 기출문제도 추가되나요?</summary><p>네. 새 기출문제가 나오면 추가 구매 없이 문항을 업데이트해 드릴 예정입니다.</p></details>
-    <h3>말로 답하기</h3>
-    <details><summary>마이크를 눌러도 말이 안 적혀요.</summary><p>휴대폰 설정 → 애플리케이션 → 구술 연습 앱 → 권한에서 마이크를 ‘허용’으로 바꿔 주세요. 그래도 안 되면 인터넷 연결을 확인하고 앱을 껐다 다시 켜 주세요. 메뉴 이름은 휴대폰마다 조금 다를 수 있어요.</p></details>
-    <details><summary>천천히 말해도 되나요? 몇 초 안에 답해야 하나요?</summary><p>천천히 말씀하셔도 됩니다. 마이크를 다시 누를 때까지 최대 3분 동안 듣고, 중간에 잠깐 쉬어도 이어서 들어요. 오래 말이 없으면 저절로 멈춥니다.</p></details>
-    <details><summary>‘2벌타’라고 했는데 ‘2발타’로 적혀요.</summary><p>휴대폰이 말을 잘못 알아들을 때가 있어요. 자주 틀리는 파크골프 용어는 앱이 바로잡아 채점해요. 다르게 적혔으면 글자를 직접 고치거나 ‘지우고 다시 말하기’를 눌러 주세요.</p></details>
-    <details><summary>맞게 말했는데 통과가 안 돼요.</summary><p>핵심어가 빠지거나 벌타 수, 거리 같은 숫자가 다르면 점수가 낮아져요. 모범답안과 비교해 보고, 그래도 이상하면 문제 번호와 화면 캡처를 이메일로 보내 주세요.</p></details>
-    <details><summary>답을 꼭 말로 해야 하나요?</summary><p>아니요. 글자로 적어도 똑같이 채점됩니다.</p></details>
-    <h3>소리와 화면</h3>
-    <details><summary>읽어 주는 소리가 너무 빠르거나 듣기 불편해요.</summary><p>첫 화면 아래 ‘읽어 주는 목소리 바꾸기’에서 빠르기와 높낮이를 고를 수 있어요.</p></details>
-    <details><summary>남자나 여자 목소리로 바꿀 수 있나요?</summary><p>앱은 휴대폰에 들어 있는 목소리로 읽어요. 그래서 고를 수 있는 목소리는 휴대폰마다 다르고, 남녀를 따로 고르는 기능은 아직 없어요.</p></details>
-    <details><summary>질문이나 모범답안 소리가 안 들려요.</summary><p>휴대폰 옆 단추로 미디어 소리를 키워 주세요. 블루투스 이어폰이 연결돼 있는지도 확인해 주세요.</p></details>
-    <details><summary>원하는 문제로 바로 갈 수 있나요?</summary><p>첫 화면에서 문제 번호를 넣고 ‘이 번호로 가기’를 누르세요. 무료 체험에서는 무료 20문항만 열립니다.</p></details>
-    <h3>구매 확인</h3>
-    <details><summary>구매했는데 전체 문항이 안 열려요.</summary><p>인터넷을 연결하고 앱을 다시 켜 주세요. 그래도 안 열리면 구매 화면의 ‘이미 샀어요 (구매 복원)’를 눌러 주세요. 구매할 때 쓴 구글 계정이 Play 스토어에 로그인돼 있어야 해요.</p></details>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>문의</h2>
-    <p>앱, 수험서, 강의 관련 문의는 이메일로 보내 주세요.<br>
-    <a href="mailto:terrykim6500@gmail.com">terrykim6500@gmail.com</a></p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <strong>최강파크골프 (BEST PARK GOLF)</strong>
-    <dl>
-      <dt>대표</dt><dd>김태리</dd>
-      <dt>사업자등록번호</dt><dd>467-04-03076</dd>
-      <dt>이메일</dt><dd><a href="mailto:terrykim6500@gmail.com">terrykim6500@gmail.com</a></dd>
-    </dl>
-    <p style="margin:16px 0 0"><a href="practice/">무료 체험 20문항</a> · <a href="privacy/">개인정보처리방침</a> · © 2026 최강파크골프</p>
-  </div>
-</footer>
+<nav><div class="in"><a href="./"><img src="logo.webp" alt="최강파크골프"></a><span class="sp"></span><a class="l" href="#app">앱 소개</a><a class="l" href="#faq">자주 묻는 질문</a><a class="l" href="#channel">채널</a><a class="btn" href="practice/">무료 체험 20문항</a></div></nav>
+<header class="hero"><img class="pic" src="img/course.webp" width="2092" height="941" alt=""><div class="in"><div class="say"><p class="kick">파크골프 스포츠지도사 구술시험 연습 앱</p><h1>공은 잘 치는데,<br>구술이 걱정이시죠?</h1><p class="ld">스윙을 몸으로 익혔듯, 구술도 입으로 익혀야 나옵니다. 지금 한 문제만 말해 보세요. 빠진 핵심어를 바로 짚어 드립니다.</p><a class="btn" href="practice/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>무료 체험 20문항</a><p class="now"><b>지금 이 홈페이지에서 무료 체험</b>, 회원가입 없음<br>안드로이드 앱은 Google Play 출시 준비 중</p></div>
+<div class="phs"><figure class="ph"><img src="img/app-question-2.webp" width="780" height="1440" alt="앱에서 질문을 듣고 말로 답하는 화면"></figure><figure class="ph"><img src="img/app-result-2.webp" width="780" height="1440" alt="앱 채점 결과 화면. 71점 통과, 말한 핵심어와 빠진 핵심어가 표시됨"></figure></div></div></header>
+<main>
+<section class="band" id="app"><div class="in two"><div><h2>분명히 외웠는데<br>입이 안 떨어진다면</h2><p class="sub">눈으로만 읽어서 그렇습니다. 소리 내어 답하면 어디서 막히고 무엇이 빠졌는지 바로 보입니다.</p><ol class="st"><li><h3>질문을 듣습니다</h3><p>실제 시험처럼 질문을 소리로 들을 수 있어요.</p></li><li><h3>소리 내어 답합니다</h3><p>천천히 말해도 됩니다. 글로 써도 똑같이 채점돼요.</p></li><li><h3>핵심어로 채점합니다</h3><p>70점 이상이면 통과로 표시됩니다. 실제 시험 점수가 아닌 앱의 연습 기준이에요.</p></li></ol></div>
+<div class="res"><div class="sc"><b>71</b><span>점, 통과</span></div><p class="qq">오소플레이란 무엇입니까?</p><p class="my">“<mark>정당한 위치가 아닌 잘못된 장소</mark>에서 플레이하는 것을 말하며 <mark>2벌타</mark>를 받습니다. 리플레이스를 안 하고 치거나 2클럽을 벗어나 놓고 친 경우입니다.”</p><dl><dt>말한 핵심어</dt><dd>정당한 위치가 아닌 잘못된 장소에서 플레이, 2벌타</dd><dt class="no">빠진 핵심어</dt><dd class="no">티박스 구역 이탈, 벙커 밖 무단 구제</dd></dl></div></div></section>
+<section class="exam"><div class="in"><div class="et"><h2>시험장에서 처음<br>말해 보실 건가요?</h2><p>심사위원 앞에 앉으면 아는 것도 막힙니다. 오늘 소리 내어 한 연습이 시험장에서 자신감이 됩니다.</p><a class="btn" href="practice/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>무료 체험 20문항</a></div></div></section>
+<section class="band leaf"><div class="in au"><h2>수험서를 쓴 사람이<br>직접 만든 문항입니다</h2><p>수험서 「최강 파크골프」 저자가 283문항을 직접 썼습니다. 유튜브 최강파크골프(구독자 1.2만 명)를 함께 운영하며, 현장에서 통하는 규칙과 이론을 바탕으로 만듭니다.</p></div></section>
+<section class="band"><div class="in ft"><h2>상대가 없어도<br>혼자서<br>실전처럼</h2><ul><li><h3>2026년 출제 문제 포함 283문항</h3><p>파트별로 정리돼 있어 시험 범위를 빠짐없이 훑을 수 있어요.</p></li><li><h3>내 자격에 맞춘 문항</h3><p>생활스포츠지도사 기본 문항에 유소년·노인·장애인 문항을 골라 더할 수 있어요.</p></li><li><h3>저절로 모이는 오답노트</h3><p>70점 미만인 문항만 따로 모입니다. 시험 직전에 약한 문항만 다시 보세요.</p></li><li><h3>고르는 풀이 방법</h3><p>순서대로, 랜덤 10문제, 안 푼 문제, PART별 풀기와 진도율 확인까지 됩니다.</p></li><li><h3>구매 후 인터넷 없이도</h3><p>문제 풀이와 채점은 인터넷이 없어도 됩니다. 말로 답하기는 휴대폰 설정에 따라 인터넷이 필요할 수 있어요.</p></li></ul></div></section>
+<section class="band"><div class="in"><h2>먼저 말해 보고 정하세요</h2><div class="buy"><div class="a"><strong>20문항 무료</strong><p>PART 03 경기규칙과 벌타 앞 20문항을 이 홈페이지에서 바로 말해 볼 수 있어요.</p><a class="btn" href="practice/">무료 체험 20문항</a></div><div class="b"><strong>전체 283문항 9,900원</strong><p>한 문항에 약 35원. 한 번만 사면 월 요금이 없어요. 오답노트와 진도 관리까지 모두 쓸 수 있어요. 안드로이드 휴대폰용입니다.</p><span class="soon">Google Play 출시 준비 중</span></div></div></div></section>
+<section class="band" id="channel" style="padding-top:0"><div class="in"><h2>최강파크골프 채널</h2><p class="sub">초보부터 지도자 시험 준비생까지 함께합니다. 현장에서 통하는 규칙과 이론을 전합니다.</p><div class="ch"><a href="https://www.youtube.com/@%EC%B5%9C%EA%B0%95%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84" target="_blank" rel="noopener"><b>유튜브</b><span>구독자 1.2만 명. 레슨, 전국대회, 구장정보, 규칙해설, 구술시험 대비</span><em>채널 보기</em></a><a href="https://blog.naver.com/ssobusy-882" target="_blank" rel="noopener"><b>네이버 블로그</b><span>레슨, 경기규칙, 구술시험, 지도자 자격증, 대회정보</span><em>블로그 보기</em></a><a href="https://band.us/n/a5a0bc98Z4YdE" target="_blank" rel="noopener"><b>네이버 밴드</b><span>함께 배우고 함께 성장하는 파크골프 모임</span><em>밴드 참여하기</em></a><a href="https://smartstore.naver.com/bestparkgolf" target="_blank" rel="noopener"><b>스마트스토어</b><span>최강파크골프가 고른 용품과 굿즈</span><em>스토어 보기</em></a></div></div></section>
+<section class="band faq" id="faq"><div class="in"><h2>자주 묻는 질문</h2>
+<div class="fg"><h3>많이 묻는 질문</h3><div><details><summary>어떤 휴대폰에서 쓸 수 있나요?</summary><p>안드로이드 휴대폰(갤럭시 등)에서 Google Play로 설치해 쓸 수 있어요. 아이폰 앱은 아직 준비 중입니다. 홈페이지 무료 체험은 크롬이나 삼성 인터넷에서 가장 잘 됩니다.</p></details>
+<details><summary>회원가입이 필요한가요?</summary><p>아니요. 회원가입 없이 바로 체험하고 공부할 수 있어요. 구매는 휴대폰의 Google 계정으로 처리됩니다.</p></details>
+<details><summary>매달 돈이 나가나요?</summary><p>아니요. 월 구독이 아니라 한 번만 구매하면 283문항 전체를 계속 이용할 수 있어요.</p></details>
+<details><summary>채점 점수가 실제 시험 점수인가요?</summary><p>아니요. 답변에 핵심어가 얼마나 들어갔는지와 모범답안과 얼마나 비슷한지를 보는 연습용 점수예요. 70점 이상이면 통과로 표시되고, 70점 미만 문항은 오답노트에 모여요.</p></details>
+<details><summary>마이크를 눌러도 말이 안 적혀요.</summary><p>휴대폰 설정 → 애플리케이션 → 구술 연습 앱 → 권한에서 마이크를 ‘허용’으로 바꿔 주세요. 그래도 안 되면 인터넷 연결을 확인하고 앱을 껐다 다시 켜 주세요. 메뉴 이름은 휴대폰마다 조금 다를 수 있어요.</p></details>
+<details><summary>환불은 어떻게 하나요?</summary><p>Google Play 환불 정책을 따릅니다. Google Play에서 직접 환불을 요청할 수 있고, 어려우면 아래 이메일로 문의해 주세요.</p></details></div></div>
+<details class="more"><summary>질문 12개 더 보기</summary><div class="fg"><h3>앱과 구매</h3><div><details><summary>휴대폰을 바꾸면 다시 사야 하나요?</summary><p>아니요. 같은 Google 계정으로 로그인한 뒤 앱에서 ‘구매 복원’을 누르면 전체 문항이 다시 열려요.</p></details>
+<details><summary>인터넷이 없어도 되나요?</summary><p>구매 후 처음 한 번은 인터넷이 필요해요. 그 뒤 문제 보기와 채점은 인터넷 없이 되고, 음성 인식은 휴대폰에 따라 인터넷이 필요할 수 있어요.</p></details>
+<details><summary>새 기출문제도 추가되나요?</summary><p>네. 새 기출문제가 나오면 추가 구매 없이 문항을 업데이트해 드릴 예정입니다.</p></details></div></div>
+<div class="fg"><h3>말로 답하기</h3><div><details><summary>천천히 말해도 되나요? 몇 초 안에 답해야 하나요?</summary><p>천천히 말씀하셔도 됩니다. 마이크를 다시 누를 때까지 최대 3분 동안 듣고, 중간에 잠깐 쉬어도 이어서 들어요. 오래 말이 없으면 저절로 멈춥니다.</p></details>
+<details><summary>‘2벌타’라고 했는데 ‘2발타’로 적혀요.</summary><p>휴대폰이 말을 잘못 알아들을 때가 있어요. 자주 틀리는 파크골프 용어는 앱이 바로잡아 채점해요. 다르게 적혔으면 글자를 직접 고치거나 ‘지우고 다시 말하기’를 눌러 주세요.</p></details>
+<details><summary>맞게 말했는데 통과가 안 돼요.</summary><p>핵심어가 빠지거나 벌타 수, 거리 같은 숫자가 다르면 점수가 낮아져요. 모범답안과 비교해 보고, 그래도 이상하면 문제 번호와 화면 캡처를 이메일로 보내 주세요.</p></details>
+<details><summary>답을 꼭 말로 해야 하나요?</summary><p>아니요. 글자로 적어도 똑같이 채점됩니다.</p></details></div></div>
+<div class="fg"><h3>소리와 화면</h3><div><details><summary>읽어 주는 소리가 너무 빠르거나 듣기 불편해요.</summary><p>첫 화면 아래 ‘읽어 주는 목소리 바꾸기’에서 빠르기와 높낮이를 고를 수 있어요.</p></details>
+<details><summary>남자나 여자 목소리로 바꿀 수 있나요?</summary><p>앱은 휴대폰에 들어 있는 목소리로 읽어요. 그래서 고를 수 있는 목소리는 휴대폰마다 다르고, 남녀를 따로 고르는 기능은 아직 없어요.</p></details>
+<details><summary>질문이나 모범답안 소리가 안 들려요.</summary><p>휴대폰 옆 단추로 미디어 소리를 키워 주세요. 블루투스 이어폰이 연결돼 있는지도 확인해 주세요.</p></details>
+<details><summary>원하는 문제로 바로 갈 수 있나요?</summary><p>첫 화면에서 문제 번호를 넣고 ‘이 번호로 가기’를 누르세요. 무료 체험에서는 무료 20문항만 열립니다.</p></details></div></div>
+<div class="fg"><h3>구매 확인</h3><div><details><summary>구매했는데 전체 문항이 안 열려요.</summary><p>인터넷을 연결하고 앱을 다시 켜 주세요. 그래도 안 열리면 구매 화면의 ‘이미 샀어요 (구매 복원)’를 눌러 주세요. 구매할 때 쓴 구글 계정이 Play 스토어에 로그인돼 있어야 해요.</p></details></div></div>
+</details></div></section>
+<section class="band ct" id="contact"><div class="in"><h2>궁금한 점은 편하게 물어보세요</h2><p class="sub">앱, 수험서, 강의 관련 문의를 이메일로 받습니다.</p><a href="mailto:terrykim6500@gmail.com">terrykim6500@gmail.com</a></div></section>
+</main>
+<a class="btn bar" href="practice/"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>무료 체험 20문항</a>
+<footer><div class="in"><strong>최강파크골프 (BEST PARK GOLF)</strong><p>대표 김태리 · 사업자등록번호 467-04-03076 · <a href="mailto:terrykim6500@gmail.com">terrykim6500@gmail.com</a></p><p><a href="practice/">무료 체험 20문항</a> · <a href="privacy/">개인정보처리방침</a> · © 2026 최강파크골프</p></div></footer>
+<script>{const b=document.querySelector('.bar'),h=document.querySelector('.say .btn');if(b&&h&&'IntersectionObserver'in window){const o=new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting));o.observe(h)}else if(b)b.classList.add('on')}</script>
 </body>
 </html>
