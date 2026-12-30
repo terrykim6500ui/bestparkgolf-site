@@ -38,6 +38,7 @@ h2{font-size:clamp(24px,3.6vw,32px);line-height:1.3;font-weight:800;letter-spaci
 .box{border-top:1px solid var(--line);padding:20px 0 0;margin-top:22px;white-space:pre-line}.box b{display:block;margin-bottom:4px;font-size:19px}
 .box.r{background:var(--mint);border:0;border-radius:18px;padding:20px 22px}.box.yl{background:#fff3c4;border:0;border-radius:18px;padding:20px 22px;margin-top:12px}
 details{margin-top:22px;border-block:1px solid var(--line)}summary{list-style:none;display:flex;justify-content:space-between;padding:16px 0;font-weight:700;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--red);font-size:26px;line-height:1.1;font-weight:400}details[open] summary::after{content:"−"}
+.box .link{display:flex;margin-top:10px}#aMsg:empty{display:none}
 .exp{white-space:pre-line;padding-bottom:20px;color:var(--mute)}
 .end h2{margin-bottom:8px}.cta{background:var(--deep);color:#fff;border-radius:22px;padding:26px 24px;margin-top:24px}.cta b{display:block;font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
 .hide{display:none}
@@ -68,7 +69,7 @@ footer{margin-top:auto;background:#0a3019;color:#cfe0d3;text-align:center;font-s
     <div class="kw" id="hitW"><small>말한 핵심어</small><div id="hit"></div></div>
     <div class="kw" id="missW"><small>빠진 핵심어</small><div id="miss"></div></div>
     <div class="box" id="myBox"><b>내 답변</b><span id="my"></span></div>
-    <div class="box r"><b>시험 답변 (모범답안)</b><span id="model"></span></div>
+    <div class="box r"><b>시험 답변 (모범답안)</b><span id="model"></span><button class="link" id="aSpeak"><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span id="aLabel">모범답안 소리로 듣기</span></button><div id="aMsg" role="status"></div></div>
     <div class="box yl"><b>핵심 암기</b><span id="key"></span></div>
     <div class="box gr"><b>한 줄 암기법</b><span id="mn"></span></div>
     <details><summary>자세한 설명 보기</summary><div class="exp" id="exp"></div></details>
@@ -184,7 +185,7 @@ function gradeText(q,a){const ks=keywords(q.key),A=norm(unify(a));const hit=[],m
   return{score,hit,miss,feedback:miss.length?"빠진 핵심어를 넣어서 다시 말해 보세요.":"핵심어를 모두 말했어요!",how:"핵심어 대조 채점"}}
 
 /* ---- 화면 ---- */
-function show(id){["vQ","vR","vEnd"].forEach(v=>$(v).classList.toggle("hide",v!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function show(id){hush();["vQ","vR","vEnd"].forEach(v=>$(v).classList.toggle("hide",v!==id));window.scrollTo({top:0,behavior:"smooth"})}
 function ask(){stopMic();const q=Q[cur];$("cnt").textContent="Q"+String(q.n).padStart(3,"0")+" · "+(cur+1)+"/"+Q.length;
   $("qText").textContent=q.q;$("ans").value="";$("tip").textContent=rec?"버튼을 누르고 말해 보세요. (글로 써도 돼요)":"이 브라우저는 말로 답하기를 지원하지 않아요. 글로 쓰거나 키보드의 🎤를 써 주세요.";show("vQ")}
 function chips(el,arr,cls){el.innerHTML="";arr.forEach(t=>{const s=document.createElement("span");s.className="k "+cls;s.textContent=(cls==="h"?"✓ ":"✗ ")+t;el.appendChild(s)})}
@@ -199,7 +200,17 @@ function check(skip){stopMic();const q=Q[cur],a=fixTerms($("ans").value).trim();
 function next(){if(cur<Q.length-1){cur++;ask()}else{const v=Object.values(results),p=v.filter(s=>s>=70).length;$("sum").textContent=`통과 ${p}문항 / 푼 문항 ${v.length}문항`;show("vEnd")}}
 
 /* ---- 읽어주기·말하기 (브라우저 기능) ---- */
-$("speak").onclick=()=>{try{const u=new SpeechSynthesisUtterance(Q[cur].q);u.lang="ko-KR";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$("tip").textContent="이 브라우저에서는 소리 듣기가 안 돼요."}};
+let reading=null,last=null;
+function readEnd(m){reading=null;$("aLabel").textContent="모범답안 소리로 듣기";$("aMsg").textContent=m||""}
+function hush(){if(last)last.off=true;if(reading)readEnd();try{speechSynthesis.cancel()}catch(e){}}
+/* 긴 글은 중간에 끊기는 브라우저가 있어 문장마다 나눠 읽음 */
+function readAloud(text,done,fail){const parts=text.replace(/([.?!])\s+/g,"$1\n").split("\n").filter(t=>t.trim()),me={};let k=0;
+  const go=()=>{if(k>=parts.length){done&&done(me);return}const u=new SpeechSynthesisUtterance(parts[k++]);me.u=u;u.lang="ko-KR";u.rate=.95;u.onend=()=>{if(!me.off)go()};u.onerror=()=>{if(!me.off)fail&&fail(me)};speechSynthesis.speak(u)};
+  last=me;go();return me}
+$("speak").onclick=()=>{hush();try{readAloud(Q[cur].q)}catch(e){$("tip").textContent="이 브라우저에서는 소리 듣기가 안 돼요."}};
+$("aSpeak").onclick=()=>{if(reading){hush();return}hush();const no="이 브라우저에서는 소리 듣기가 안 돼요.";
+  try{reading=readAloud(Q[cur].answer,m=>{if(reading===m)readEnd()},m=>{if(reading===m)readEnd(no)});$("aLabel").textContent="그만 듣기"}catch(e){readEnd(no)}};
+window.addEventListener("pagehide",()=>hush());
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){rec=new SR();rec.lang="ko-KR";rec.interimResults=true;rec.continuous=true;let base="";
   rec.onstart=()=>{listening=true;base=$("ans").value?$("ans").value+" ":"";$("mic").classList.add("on");$("tip").textContent="듣고 있어요… 다 말하면 다시 누르세요"};
@@ -208,7 +219,7 @@ if(SR){rec=new SR();rec.lang="ko-KR";rec.interimResults=true;rec.continuous=true
   rec.onend=()=>{listening=false;$("mic").classList.remove("on")}}
 function stopMic(){if(rec&&listening){try{rec.stop()}catch(e){}}}
 $("mic").onclick=()=>{if(!rec){$("tip").textContent="이 브라우저는 말로 답하기를 지원하지 않아요. 크롬에서 열거나 글로 써 주세요.";return}
-  if(listening)stopMic();else{try{rec.start()}catch(e){}}};
+  if(listening)stopMic();else{hush();try{rec.start()}catch(e){}}};
 
 $("check").onclick=()=>check(false);$("skip").onclick=()=>check(true);
 $("again").onclick=ask;$("next").onclick=next;$("restart").onclick=()=>{cur=0;results={};ask()};
