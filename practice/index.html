@@ -203,12 +203,20 @@ function next(){if(cur<Q.length-1){cur++;ask()}else{const v=Object.values(result
 let reading=null,last=null;
 function readEnd(m){reading=null;$("aLabel").textContent="모범답안 소리로 듣기";$("aMsg").textContent=m||""}
 function hush(){if(last)last.off=true;if(reading)readEnd();try{speechSynthesis.cancel()}catch(e){}}
-/* 긴 글은 중간에 끊기는 브라우저가 있어 문장마다 나눠 읽음 */
-function readAloud(text,done,fail){const parts=text.replace(/([.?!])\s+/g,"$1\n").split("\n").filter(t=>t.trim()),me={};let k=0;
-  const go=()=>{if(k>=parts.length){done&&done(me);return}const u=new SpeechSynthesisUtterance(parts[k++]);me.u=u;u.lang="ko-KR";u.rate=.95;u.onend=()=>{if(!me.off)go()};u.onerror=()=>{if(!me.off)fail&&fail(me)};speechSynthesis.speak(u)};
-  last=me;go();return me}
-$("speak").onclick=()=>{hush();try{readAloud(Q[cur].q)}catch(e){$("tip").textContent="이 브라우저에서는 소리 듣기가 안 돼요."}};
-$("aSpeak").onclick=()=>{if(reading){hush();return}hush();const no="이 브라우저에서는 소리 듣기가 안 돼요.";
+/* 길면 끊기는 목소리가 있어 짧게 나눠 읽고, 4초 안에 소리가 안 나면 기기 목소리로 한 번 더 시도 */
+function pieces(text){const out=[];text.replace(/([.?!])\s+/g,"$1\n").split("\n").forEach(line=>{let b="";line.split(/(, )/).forEach(t=>{if(b&&(b+t).length>60&&t!==", "){out.push(b);b=t}else b+=t});out.push(b)});return out.filter(t=>t.trim())}
+function readAloud(text,done,fail){const S=speechSynthesis,P=pieces(text),me={};let k=0,local=false,w;
+  const next=()=>{clearTimeout(w);if(me.off)return;if(k>=P.length){done&&done(me);return}say(P[k++])};
+  const lost=t=>{if(me.off)return;if(local){me.off=true;S.cancel();fail&&fail(me);return}local=true;if(me.u)me.u.dead=true;S.cancel();setTimeout(()=>{if(!me.off)say(t)},150)};
+  const say=t=>{const u=new SpeechSynthesisUtterance(t);me.u=u;u.lang="ko-KR";u.rate=.95;
+    if(local){const v=S.getVoices().find(v=>/^ko/i.test(v.lang)&&v.localService);if(v)u.voice=v}
+    u.onstart=()=>{if(u.dead)return;clearTimeout(w);w=setTimeout(()=>{if(me.off||u.dead)return;u.dead=true;S.cancel();setTimeout(next,150)},t.length*400+5000)};
+    u.onend=()=>{if(!u.dead)next()};u.onerror=()=>{if(!u.dead){clearTimeout(w);lost(t)}};
+    clearTimeout(w);w=setTimeout(()=>lost(t),4000);S.resume&&S.resume();S.speak(u)};
+  last=me;next();return me}
+const no="소리가 안 나와요. 소리 크기를 확인하고, 그래도 안 되면 브라우저를 껐다 켜 주세요.";
+$("speak").onclick=()=>{hush();try{readAloud(Q[cur].q,null,()=>{$("tip").textContent=no})}catch(e){$("tip").textContent="이 브라우저에서는 소리 듣기가 안 돼요."}};
+$("aSpeak").onclick=()=>{if(reading){hush();return}hush();
   try{reading=readAloud(Q[cur].answer,m=>{if(reading===m)readEnd()},m=>{if(reading===m)readEnd(no)});$("aLabel").textContent="그만 듣기"}catch(e){readEnd(no)}};
 window.addEventListener("pagehide",()=>hush());
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
