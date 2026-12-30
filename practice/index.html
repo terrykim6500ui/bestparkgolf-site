@@ -63,7 +63,7 @@ footer{text-align:center;color:#d8eadf;font-size:13px;padding:0 16px 30px}footer
   <!-- 채점 화면 -->
   <section id="vR" class="hide">
     <div class="score"><div class="ball" id="ball"></div><div><h2 id="verdict"></h2><p>핵심어 대조 채점 · 70점 이상 통과</p></div></div>
-    <p id="fb" style="font-weight:700;margin:14px 0 0"></p>
+    <p id="fb" style="font-weight:700;margin:14px 0 0;white-space:pre-line"></p>
     <div class="kw" id="hitW"><small>말한 핵심어</small><div id="hit"></div></div>
     <div class="kw" id="missW"><small>빠진 핵심어</small><div id="miss"></div></div>
     <div class="box" id="myBox"><b>내 답변</b><span id="my"></span></div>
@@ -79,7 +79,7 @@ footer{text-align:center;color:#d8eadf;font-size:13px;padding:0 16px 30px}footer
     <div style="font-size:46px">⛳</div>
     <h2>무료 체험 20문항을 모두 풀었어요!</h2>
     <p id="sum" class="cnt"></p>
-    <div class="cta"><b>전체 277문항은 앱에서</b>생활스포츠지도사 + 유소년·노인·장애인 스포츠지도사 구술 277문항, 오답노트, 진도 관리까지.<br>Google Play 스토어 출시 준비 중입니다.</div>
+    <div class="cta"><b>전체 283문항은 앱에서</b>생활스포츠지도사 + 유소년·노인·장애인 스포츠지도사 구술 283문항, 오답노트, 진도 관리까지.<br>Google Play 스토어 출시 준비 중입니다.</div>
     <div class="btns"><button class="btn g" id="restart">처음부터 다시</button><a class="btn d" href="../" style="text-decoration:none;display:block">홈으로</a></div>
   </section>
 </main>
@@ -91,34 +91,108 @@ footer{text-align:center;color:#d8eadf;font-size:13px;padding:0 16px 30px}footer
 const Q=window.PG_TRIAL||[],$=id=>document.getElementById(id);
 let cur=0,results={},rec=null,listening=false;
 
-/* ---- 채점 (앱과 같은 방식) ---- */
-function keywords(k){const parts=String(k||"").replace(/\([^)]*\)/g,m=>" / "+m.slice(1,-1)+" / ").split(/[\/·,+=→\n]|\s[-–—]\s| 및 | 또는 /);
-  const out=[];parts.forEach(s=>{s=s.replace(/[①-⑩"“”'‘’:：!?.\[\]]/g,"").replace(/^\s*(원인|교정|장점|단점)\s*/,"").trim();
-    if(s.length>=2&&s.length<=22&&!out.includes(s))out.push(s)});return out.slice(0,14)}
+/* ---- 채점: 휴대폰 앱 1.4.7의 core.js와 똑같은 코드. 앱 채점을 고치면 여기도 바꿀 것 ---- */
+/* ---------- 잘못 적힌 파크골프 용어 바로잡기 (음성 인식이 '벌타'를 '발타'로 적는 것 등) ---------- */
+const TERMS=[
+  ["벌타","발타(?![격구점석])|벌따|발따|벌터(?![가-힣])|펄타|볼타(?![격구점])"],["$1벌타","(\\d|무|총)\\s*(?:벌|발|볼|펄)\\s+타(?![격구점석])"],
+  ["OB","오\\s?비(?![가-힣]*[율용])|오삐|5\\s?비|\\b5b\\b|\\bo\\.?\\s?b\\b"],
+  ["티샷","티\\s?(?:샷|샸|셧|샵|쌋|삿)"],["세컨드샷","세컨드?\\s?(?:샷|샵|셧|삿)"],
+  ["홀컵","홀\\s?(?:컵|컴(?!퓨)|컷|겁|켭)|호컵|올컵"],["홀아웃","홀\\s아웃|호라웃|올\\s?아웃"],["컵인","컵\\s인(?![가-힣])|커빈"],
+  ["깃대","깃때|기때|긷대|깃\\s대"],["벙커","벙카|벙크|뱅커|방커|번커|범커"],["러프","러브(?![가-힣]{2})|너프|러푸"],
+  ["페어웨이","[페패훼]어\\s?(?:웨이|외이|왜이|웨어)|페이웨이"],["어드레스","[어아]\\s?드[레래리]\\s?[스쓰]|\\baddress\\b"],
+  ["백스윙","[백빽]\\s?스(?:윙|잉|윈|링)"],["임팩트","[임인]\\s?[팩펙]\\s?[트드]|\\bimpact\\b"],["스탠스","스[탠텐덴]\\s?[스쓰]"],
+  ["팔로우스루","팔로우?\\s?[스쓰](?:루|로우|로)"],["언플레이어블","[언안온]\\s?플레이?어?\\s?[블불]|언플레이\\s?업을|\\bunplayable\\b"],
+  ["리플레이스","리\\s?플[레래]이?\\s?[스쓰]"],["로컬룰","[로노]\\s?[컬칼]\\s?[룰눌]"],["에티켓","에[티디]\\s?[켓켙겟캣]"],
+  ["스코어카드","스코어?\\s?[카까]드"],["티잉그라운드","티[잉인윙]\\s?그라운드|팅\\s?그라운드"],["어프로치","[어오]\\s?[프플][로러][치지]"],
+  ["워터해저드","워터\\s?[해헤][저져][드도]"],["심폐소생술","심[폐페패]\\s?소생[술수]"],["AED","에이\\s?이\\s?디|\\ba\\s?e\\s?d\\b"],["CPR","[씨시]\\s?피\\s?알|\\bc\\s?p\\s?r\\b"],
+  ["코킹","코깅|콕킹|꼬킹"],["더블파","[더떠따]블\\s?파(?![가-힣])"],["파크골프","[파박]크\\s?[골꼴]프"],["퍼팅","퍼딩|버팅|퍼\\s팅"],["스퀘어","스[퀘케][어워아]"],
+  ["스트로크","스트로그|스트록(?!스)"]
+].map(([to,re])=>[new RegExp(re,"gi"),to]);
+const fixTerms=s=>TERMS.reduce((x,[re,to])=>x.replace(re,to),String(s||""));
+
+/* 마침표는 지우되 65.5 같은 숫자 사이의 점은 남김 */
+const dots=s=>s.replace(/(\d)\.(?=\d)|\./g,(m,d)=>d?m:"");
+/* 짧은 핵심어(22자까지)가 3개보다 적으면 긴 구절(45자까지)도 핵심어로 씀 */
+function keywords(k){const r=kwCut(k,22);return r.length<3?kwCut(k,45):r}
+function kwCut(k,max){const parts=String(k||"").replace(/\([^)]*\)/g,m=>" / "+m.slice(1,-1)+" / ").split(/[\/·,+=→\n]|\s[-–—]\s| 및 | 또는 /);
+  const out=[];parts.forEach(s=>{s=dots(s).replace(/[①-⑩"“”'‘’:：!?\[\]]/g,"").replace(/^\s*(원인|교정|장점|단점)\s*/,"").trim();
+    if(s.length>=2&&s.length<=max&&!out.includes(s))out.push(s)});return out.slice(0,14)}
 const norm=s=>String(s).replace(/\s+/g,"").toLowerCase();
-const unify=s=>String(s).toLowerCase().replace(/(\d+)\s*m(?![a-z])/g,"$1미터").replace(/(\d+)\s*cm/g,"$1센티");
+/* 채점: 핵심어를 낱말로 나눠 절반 이상 말하면 맞힌 것으로 봄 + 모범답안과 얼마나 비슷한지도 함께 봄 */
+/* 색 이름은 어떻게 불러도 같게 봄: 흰·하얀=백색, 빨간·붉은=적색 … (흰색과 빨간색은 서로 다른 말) */
+const HUES=[["백색",/하얀색?|하양색?|흰색|흰(?=\s|말|선|공|깃|o|$)/gi],["적색",/빨간색?|빨강색?|붉은색?/g],["청색",/파란색?|파랑색?/g],["황색",/노란색?|노랑색?/g],["흑색",/검은색?|검정색?|까만색?/g]];
+const hue=s=>HUES.reduce((x,[to,re])=>x.replace(re,to),String(s));
+const unify=s=>hue(s).toLowerCase().replace(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})(?!\d)\.?/g,"$1년 $2월 $3일").replace(/(\d)\.0(?![\d.])/g,"$1").replace(/(\d+)\s*m(?![a-z])/g,"$1미터").replace(/(\d+)\s*cm/g,"$1센티");
 const PART=/(으로|에서|까지는|까지|부터|에게|은|는|이|가|을|를|의|에|로|와|과|도|만|시)$/;
-function toks(k){return unify(k).split(/[\s~∼\-–—]+/).map(t=>t.replace(/[^0-9a-z가-힣]/g,"")).map(t=>t.length>2?t.replace(PART,""):t).filter(Boolean)}
-function tokHit(t,A){return t.length<=2?A.includes(t):A.includes(t.slice(0,Math.ceil(t.length*0.6)))}
-function bigrams(s){const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o}
-function grade(q,a){const ks=keywords(q.key),A=norm(unify(a));const hit=[],miss=[];let part=0;
+function toks(k){return unify(k).split(/[\s~∼\-–—]+/).map(t=>dots(t.replace(/[^0-9a-z가-힣.]/g,""))).map(t=>t.length>2?t.replace(PART,""):t).filter(Boolean)}
+/* 비슷하게 들린 말: 세 글자 이상인 낱말에서 한 글자의 자음·모음 하나만 다르면 말한 것으로 봄 (숫자·영문은 정확해야 함) */
+const near=(a,b)=>{const x=a.charCodeAt(0)-44032,y=b.charCodeAt(0)-44032;if(x<0||y<0||x>11171||y>11171)return false;
+  return (Math.floor(x/588)!==Math.floor(y/588))+(Math.floor(x/28)%21!==Math.floor(y/28)%21)+(x%28!==y%28)===1};
+function fuzzyIn(w,A){const n=w.length;if(n<3)return false;
+  for(let i=0;i+n<=A.length;i++){let d=0;for(let j=0;j<n&&d<2;j++)if(w[j]!==A[i+j])d+=near(w[j],A[i+j])?1:2;if(d<2)return true}return false}
+function tokHit(t,A){if(t.length<=2)return A.includes(t);const n=Math.ceil(t.length*0.6);return A.includes(t.slice(0,n))||fuzzyIn(t.slice(0,Math.max(3,n)),A)}
+function bigrams(s){const out=new Set();for(let i=0;i<s.length-1;i++)out.add(s.slice(i,i+2));return out}
+/* ---- 숫자 채점: 단위가 붙은 핵심 숫자를 다른 숫자로 말하면 통과시키지 않음 ---- */
+const NUM_CAP=60,SD="영일이삼사오육칠팔구",ND={한:1,두:2,세:3,네:4,다섯:5,여섯:6,일곱:7,여덟:8,아홉:9,열:10};
+/* 단위가 뒤에 오면 확실히 숫자인 것 */
+const SURE="벌타|클럽|제곱미터|밀리미터|센티미터|센치미터|밀리|미리|센티|센치|미터|퍼센트|프로|그램";
+const sinoNum=w=>{let t=0,d=0;for(const c of w){const i=SD.indexOf(c);if(i>=0)d=i;else{t+=(d||1)*(c==="천"?1000:c==="백"?100:10);d=0}}return t+d};
+/* '이 벌타'→'2벌타', '두 클럽'→'2클럽', '삼십삼 타'→'33타', '30 밀리미터'→'30mm' */
+function toDigits(s){return String(s).replace(/(\d),(?=\d{3})/g,"$1").replace(/(\d)\s*점\s*(\d)/g,"$1.$2")
+  .replace(new RegExp("([영일이삼사오육칠팔구십백천]+)\\s*점\\s*([영일이삼사오육칠팔구]+)(?=\\s*(?:"+SURE+"))","g"),(m,a,b)=>sinoNum(a)+"."+[...b].map(c=>SD.indexOf(c)).join(""))
+  .replace(new RegExp("(^|[^가-힣])([영일이삼사오육칠팔구십백천]+)(?=\\s*(?:"+SURE+"))","g"),(m,p,w)=>p+sinoNum(w))
+  .replace(/(^|[^가-힣])([일이삼사오육칠팔구]?[백십][일이삼사오육칠팔구십]*)(?=\s*(?:타|홀|도|초|분|명|개|년|월)(?![가-힣]{3}))/g,(m,p,w)=>p+sinoNum(w))
+  .replace(/(^|[^가-힣])(일|이|삼|사|오|육|칠|팔|구)(?=\s*타(?![가-힣]*[구격석인]))/g,(m,p,w)=>p+sinoNum(w))
+  .replace(/(^|[^가-힣])(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)(?=\s*(?:벌타|클럽|타(?![구격석인])|홀(?!컵)|개|명))/g,(m,p,w)=>p+ND[w])
+  .replace(/(\d)\s*(?:밀리미터|밀리|미리)/g,"$1mm").replace(/(\d)\s*(?:센티미터|센치미터|센치|센티)/g,"$1cm").replace(/(\d)\s*(?:퍼센트|프로(?!그))/g,"$1%").replace(/(\d)\s*그램/g,"$1g")
+  .replace(/(\d)\s+(?=벌타|클럽|타|홀|미터|제곱)/g,"$1")}
+const UNIT="벌타|클럽|제곱미터|㎡|mm|cm|미터|m(?![a-z])|g(?![a-z])|%|타(?![구격석인])|홀(?!컵|수)|년|월|일(?![주반시부정])|분(?![의실할류])|초(?![등보])|시간|명(?![칭확])|인(?=\\s|$|이|만|의|,|\\/|\\)|조)|도(?![그로])|개(?![월인념발정])|세(?!대)";
+/* 글에서 [단위, 값, 원래 글자]를 뽑음. 길이는 mm로 맞춰 6cm와 60mm를 같게 봄 */
+function nums(s){const t=toDigits(s),out=[],re=new RegExp("(\\d+(?:\\.\\d+)?)(?:\\s*(?:[~∼～\\-–]|에서|부터)\\s*(\\d+(?:\\.\\d+)?))?\\s*("+UNIT+")","g");let m;
+  while((m=re.exec(t))){let u=m[3],k=1;if(u==="mm")u="길이";else if(u==="cm"){u="길이";k=10}else if(u==="m"||u==="미터"){u="길이";k=1000}else if(u==="㎡")u="제곱미터";else if(u==="인")u="명";
+    [m[1],m[2]].forEach(v=>{if(v!=null)out.push({u,v:Math.round(+v*k*100)/100,t:v+m[3]})})}
+  return out}
+/* 틀린 숫자 찾기: 핵심 숫자를 빠뜨렸고, 같은 단위로 교재에 없는 숫자를 말했을 때만 */
+function wrongNums(q,a){const K=nums(q.key),E=K.concat(nums(q.answer||""),nums(q.q||"")),U=nums(a),has=(L,n)=>L.some(x=>x.u===n.u&&x.v===n.v);
+  const bare=(toDigits(a).replace(new RegExp("\\d+(?:\\.\\d+)?\\s*[가-힣a-zA-Z%㎡]","g")," ").match(/\d+(?:\.\d+)?/g)||[]).map(Number),out=[]; /* bare: 단위 없이 말한 숫자 */
+  U.forEach(n=>{if(has(E,n)||out.some(o=>o.said===n.t))return;
+    const same=E.filter(x=>x.u===n.u);
+    if(!same.length){if(n.u==="벌타"&&n.v>0&&/무벌타/.test(q.key)&&!/무벌타|벌타\s*(가|는|도)?\s*(없|안)|벌타를?\s*받지/.test(a))out.push({said:n.t,right:"무벌타"});return}
+    const lost=K.filter(x=>x.u===n.u&&!has(U,x)&&!bare.includes(parseFloat(x.t)));if(!lost.length)return;
+    lost.sort((x,y)=>Math.abs(x.v-n.v)-Math.abs(y.v-n.v));out.push({said:n.t,right:[...new Set(lost.map(x=>x.t))].slice(0,3).join("·")})});
+  return out}
+/* 틀린 말뚝 색 찾기: 교재의 색을 빠뜨리고 다른 색을 말했거나, 두 색의 벌타를 서로 바꿔 말했을 때 */
+const stakes=s=>(hue(s).match(/(백색|적색|청색|황색|흑색)(?=\s*(?:ob\s*)?(?:말뚝|선(?![가-힣]*수)))/gi)||[]);
+const stakePen=(s,c)=>{const m=hue(s).replace(/\s/g,"").match(new RegExp(c+"(?:ob)?말뚝(?:(?!백색|적색).)*?(무벌타|2벌타)","i"));return m&&m[1]};
+function wrongHue(q,a){const K=[...new Set(stakes(q.key))];if(!K.length)return null;const E=stakes(q.key+" "+(q.answer||"")+" "+q.q),U=stakes(a),n=(L,c)=>L.filter(x=>x===c).length;
+  const lost=K.filter(c=>!hue(a).includes(c)),odd=U.find(c=>!E.includes(c)||(!K.every(k=>U.includes(k))&&n(U,c)>n(stakes(q.answer),c)));
+  if(lost.length&&odd)return{said:odd+" 말뚝",right:lost[0]+" 말뚝"};
+  const t=toDigits(a);if(K.length===2){const[x,y]=K,kx=stakePen(q.key,x),ky=stakePen(q.key,y);if(kx&&ky&&kx!==ky&&stakePen(t,x)===ky&&stakePen(t,y)===kx)return{said:x+" 말뚝 "+ky,right:kx}}
+  return null}
+function localGrade(q,a){a=fixTerms(a);const a1=gradeText(q,a),a2=gradeText(q,toDigits(a)),g=a2.score>a1.score?a2:a1,bad=wrongNums(q,a);
+  if(bad.length){g.score=Math.min(g.score,NUM_CAP);g.feedback="숫자를 다시 확인해 보세요: "+bad.slice(0,3).map(x=>`${x.said} (교재는 ${x.right})`).join(", ")}
+  const wh=wrongHue(q,a);if(wh){g.score=Math.min(g.score,NUM_CAP);g.feedback=(bad.length?g.feedback+"\n":"")+`말뚝 색을 다시 확인해 보세요: ${wh.said} (교재는 ${wh.right})`}
+  return g}
+function gradeText(q,a){const ks=keywords(q.key),A=norm(unify(a));const hit=[],miss=[];
+  let part=0;
   ks.forEach(k=>{const ts=toks(k);let w=0,h=0;ts.forEach(t=>{const x=t.length===1&&!/\d/.test(t)?0.5:1;w+=x;if(tokHit(t,A))h+=x});const r=w?h/w:0;
     part+=Math.min(1,r/0.7);(r>=0.55)?hit.push(k):miss.push(k)});
   const kw=ks.length?part/ks.length:0;
   const M=bigrams(norm(unify(q.answer||""))),U=bigrams(A);let same=0;M.forEach(b=>{if(U.has(b))same++});
   const sim=M.size?Math.min(1,same/M.size/0.8):0;
-  return{score:Math.round(Math.max(kw,(kw+sim)/2)*100),hit,miss}}
+  const score=Math.round(Math.max(kw,(kw+sim)/2)*100);
+  return{score,hit,miss,feedback:miss.length?"빠진 핵심어를 넣어서 다시 말해 보세요.":"핵심어를 모두 말했어요!",how:"핵심어 대조 채점"}}
 
 /* ---- 화면 ---- */
 function show(id){["vQ","vR","vEnd"].forEach(v=>$(v).classList.toggle("hide",v!==id));window.scrollTo({top:0,behavior:"smooth"})}
 function ask(){stopMic();const q=Q[cur];$("cnt").textContent="Q"+String(q.n).padStart(3,"0")+" · "+(cur+1)+"/"+Q.length;
   $("qText").textContent=q.q;$("ans").value="";$("tip").textContent=rec?"버튼을 누르고 말해 보세요. (글로 써도 돼요)":"이 브라우저는 말로 답하기를 지원하지 않아요. 글로 쓰거나 키보드의 🎤를 써 주세요.";show("vQ")}
 function chips(el,arr,cls){el.innerHTML="";arr.forEach(t=>{const s=document.createElement("span");s.className="k "+cls;s.textContent=(cls==="h"?"✓ ":"✗ ")+t;el.appendChild(s)})}
-function check(skip){stopMic();const q=Q[cur],a=$("ans").value.trim();
-  const g=skip||!a?{score:0,hit:[],miss:keywords(q.key)}:grade(q,a);results[q.n]=g.score;
+function check(skip){stopMic();const q=Q[cur],a=fixTerms($("ans").value).trim();
+  const g=skip||!a?{score:0,hit:[],miss:keywords(q.key)}:localGrade(q,a);results[q.n]=g.score;
   const pass=g.score>=70;$("ball").textContent=g.score;$("ball").style.background=pass?"var(--ok)":"var(--bad)";
   $("verdict").textContent=skip?"모범답안을 확인해 보세요":pass?"잘했어요! 통과":"조금만 더! 다시 도전해 봐요";
-  $("fb").textContent=skip?"모범답안을 소리 내어 읽고 다시 도전해 보세요.":!a?"답변이 비어 있어요.":g.miss.length?"빠진 핵심어를 넣어서 다시 말해 보세요.":"핵심어를 모두 말했어요!";
+  $("fb").textContent=skip?"모범답안을 소리 내어 읽고 다시 도전해 보세요.":!a?"답변이 비어 있어요.":g.feedback;
   chips($("hit"),g.hit,"h");chips($("miss"),g.miss,"m");$("hitW").classList.toggle("hide",!g.hit.length);$("missW").classList.toggle("hide",!g.miss.length);
   $("myBox").classList.toggle("hide",!a);$("my").textContent=a;$("model").textContent=q.answer;$("key").textContent=q.key;$("mn").textContent=q.mn;$("exp").textContent=q.exp;
   document.querySelector("details").open=false;show("vR")}
@@ -129,7 +203,7 @@ $("speak").onclick=()=>{try{const u=new SpeechSynthesisUtterance(Q[cur].q);u.lan
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){rec=new SR();rec.lang="ko-KR";rec.interimResults=true;rec.continuous=true;let base="";
   rec.onstart=()=>{listening=true;base=$("ans").value?$("ans").value+" ":"";$("mic").classList.add("on");$("tip").textContent="듣고 있어요… 다 말하면 다시 누르세요"};
-  rec.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$("ans").value=base+t};
+  rec.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$("ans").value=fixTerms(base+t)};
   rec.onerror=e=>{$("tip").textContent=e.error==="not-allowed"?"마이크 권한을 허용해 주세요. (주소창 왼쪽 자물쇠 → 마이크)":"음성 인식이 멈췄어요. 다시 눌러 주세요."};
   rec.onend=()=>{listening=false;$("mic").classList.remove("on")}}
 function stopMic(){if(rec&&listening){try{rec.stop()}catch(e){}}}
